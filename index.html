@@ -1477,7 +1477,7 @@ async function onlAct(a,v){
 
 /* ===== Canlı online: çevrimiçi arkadaşlar, özel oda (lobi), sohbet, canlı yarış (Firebase Realtime Database) ===== */
 const RTDB='https://otti-a868a-default-rtdb.europe-west1.firebasedatabase.app';
-let srvOff=0,room=null,roomCode='',roomES=null,race=null,raceTx=0,raceBusy=false,netT=null,invSeen={},muted={},frSt={},roomRT=0,others={};
+let srvOff=0,room=null,roomCode='',roomES=null,race=null,raceTx=0,raceBusy=0,raceSeq=0,netT=null,invSeen={},muted={},frSt={},roomRT=0,others={};
 const srvNow=()=>Date.now()+srvOff;
 const BAD=['amk','aq','oç','oc ','piç','pic ','siktir','sik','orospu','yarrak','göt','got ','ibne','pezevenk','ananı','anani','fuck','shit'];
 const clean=m=>{let s=String(m).slice(0,80);for(const b of BAD){const re=new RegExp(b.trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');s=s.replace(re,'***')}return s};
@@ -1502,7 +1502,7 @@ function rPlayers(){const p=(room&&room.p)||{};return Object.entries(p).filter((
 const isHost=()=>room&&room.h===myUid();
 function onRoom(){if(!roomCode)return;
   if(!room||!room.h){const was=roomCode;leaveLocal();if(st!=='play'){toast('Oda kapandı');if(ov.querySelector('#rroom,#rend'))show('online')}else toast('Oda kapandı ('+was+')');return}
-  const now=performance.now();for(const p of rPlayers())if(p.u!==myUid()){if(typeof p.x!=='number'||typeof p.y!=='number')continue;const o=others[p.u]||(others[p.u]={x:p.x,y:p.y,px:p.x,py:p.y,t:now});if(o.x!==p.x||o.y!==p.y){o.px=o.cx??o.x;o.py=o.cy??o.y;o.x=p.x;o.y=p.y;o.t=now}}
+  const now=performance.now();for(const p of rPlayers())if(p.u!==myUid()){if(typeof p.x!=='number'||typeof p.y!=='number')continue;const o=others[p.u]||(others[p.u]={x:p.x,y:p.y,cx:p.x,cy:p.y,vx:0,vy:0,q:-1,t:now,lt:now});if((p.q||0)<o.q&&(p.q||0)>0)continue;if(o.x!==p.x||o.y!==p.y||o.q!==(p.q||0)){o.x=p.x;o.y=p.y;o.vx=p.vx||0;o.vy=p.vy||0;o.g=p.g;o.q=p.q||0;o.t=now}}
   const S=room.st||{};
   if(S.s==='go'&&S.at&&(!race||race.key!==S.at)&&st!=='play'&&st!=='zen'&&S.at-srvNow()>-20000){const c=room.cfg||{},lf=S.at-srvNow();race={code:roomCode,seed:c.seed,lvl:c.lvl||1,at:S.at,key:S.at,done:false};if(lf>6000||lf<-1500)race.at=srvNow()+(lf>6000?3500:0);if(st==='pause'||st==='dead'||st==='win'){music(false)}show('room');rt(`rooms/${roomCode}/p/${myUid()}`,'PATCH',{r:0,d:0,f:0,sc:0,m:0,x:W/2,y:0}).catch(()=>{});countdown()}
   if(S.s==='lobby'&&race&&race.done&&ov.querySelector('#rend')&&!race.toLobby){race.toLobby=1}
@@ -1547,13 +1547,13 @@ async function roomAct(a,v){const me=myUid();
   if(a==='rinvnew'){const c=await createRoom();if(c)rt(`inv/${v}/${c}`,'PUT',{n:nm().slice(0,14),t:SV}).then(()=>toast('Davet gönderildi')).catch(()=>{});return}
   if(a==='rlobby'){if(isHost()){await rt(`rooms/${roomCode}/st`,'PUT',{s:'lobby',at:0}).catch(()=>{})}race=null;show('room');return}}
 /* --- yarış sırasında --- */
-function raceSend(dt){if(!race||!roomCode||st!=='play'||race.done)return;raceTx+=dt;if(raceTx<.12||raceBusy)return;raceTx=0;raceBusy=true;
-  rt(`rooms/${roomCode}/p/${myUid()}`,'PATCH',{x:Math.round(P.x),y:Math.round(P.y),m:Math.floor(maxH),sc:score(),c:save.sel}).catch(()=>{}).finally(()=>{raceBusy=false})}
+function raceSend(dt){if(!race||!roomCode||st!=='play'||race.done)return;raceTx+=dt;if(raceTx<.09||raceBusy>=2)return;raceTx=0;raceBusy++;
+  rt(`rooms/${roomCode}/p/${myUid()}`,'PATCH',{x:Math.round(P.x),y:Math.round(P.y),vx:Math.round(P.vx),vy:Math.round(P.vy),g:P.ground>0?1:0,q:++raceSeq,m:Math.floor(maxH),sc:score(),c:save.sel}).catch(()=>{}).finally(()=>{raceBusy--})}
 const RCOL=['#4fd1ff','#ff6fb5','#7dff7a','#ffb347'];const hashS=s=>{let h=0;for(const ch of String(s))h=(h*31+ch.charCodeAt(0))|0;return h};
 function drawRace(now){if(!race||!room||st!=='play')return;const me=myUid(),T=performance.now();
-  for(const p of rPlayers()){if(p.u===me||p.d||p.f)continue;const o=others[p.u];if(!o)continue;const k=Math.min(1,(T-o.t)/130);o.cx=o.px+(o.x-o.px)*k;o.cy=o.py+(o.y-o.py)*k;
+  for(const p of rPlayers()){if(p.u===me||p.d||p.f)continue;const o=others[p.u];if(!o)continue;const e=Math.min(.25,(T-o.t)/1000),fd=Math.min(.05,(T-(o.lt||T))/1000);o.lt=T;let gx=o.x+o.vx*e;const gy=o.y+(o.g?0:o.vy*e+750*e*e);gx=cl(gx,8,W-8);const dx=gx-o.cx,dy=gy-o.cy;if(Math.abs(dx)>120||Math.abs(dy)>160){o.cx=gx;o.cy=gy}else{const kk=1-Math.exp(-fd*18);o.cx+=dx*kk;o.cy+=dy*kk}o.mv=o.vx;
     if(o.cy<camY-40||o.cy>camY+VH+40){ctx.fillStyle=RCOL[Math.abs(hashS(p.u))%RCOL.length];ctx.font='bold 12px Rubik,sans-serif';ctx.textAlign='center';const yy=o.cy<camY?camY+130:camY+VH-90;ctx.fillText((o.cy<camY?'▲ ':'▼ ')+p.n,cl(o.cx,30,W-30),yy);continue}
-    const col=RCOL[Math.abs(hashS(p.u))%RCOL.length],mv=o.x-o.px;ctx.save();ctx.globalAlpha=.25;ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(o.cx,o.cy+14,13,3.5,0,0,6.283);ctx.fill();ctx.globalAlpha=.95;ctx.shadowColor=col;ctx.shadowBlur=14;drawSoldier(ctx,o.cx,o.cy,15,CHARS.find(x=>x.id===p.c)||CHARS[0],cl(mv/4,-1,1),0,0,false,'happy',{air:Math.abs(o.y-o.py)>2?1:0,vy:(o.y-o.py)*8});ctx.restore();
+    const col=RCOL[Math.abs(hashS(p.u))%RCOL.length],mv=o.mv/60;ctx.save();ctx.globalAlpha=.25;ctx.fillStyle=col;ctx.beginPath();ctx.ellipse(o.cx,o.cy+14,13,3.5,0,0,6.283);ctx.fill();ctx.globalAlpha=.95;ctx.shadowColor=col;ctx.shadowBlur=14;drawSoldier(ctx,o.cx,o.cy,15,CHARS.find(x=>x.id===p.c)||CHARS[0],cl(mv/4,-1,1),0,0,false,'happy',{air:o.g?0:1,vy:o.vy});ctx.restore();
     ctx.font='bold 11px Rubik,sans-serif';ctx.textAlign='center';const tw=ctx.measureText(p.n).width+12,ty=o.cy-34;ctx.fillStyle='#000b';ctx.beginPath();ctx.roundRect?ctx.roundRect(o.cx-tw/2,ty-11,tw,15,7):ctx.rect(o.cx-tw/2,ty-11,tw,15);ctx.fill();ctx.strokeStyle=col;ctx.lineWidth=1.5;ctx.stroke();ctx.fillStyle=col;ctx.fillText(p.n,o.cx,ty);ctx.beginPath();ctx.moveTo(o.cx-4,ty+4);ctx.lineTo(o.cx+4,ty+4);ctx.lineTo(o.cx,ty+9);ctx.fill()}
   const L2=rPlayers().map(p=>({n:p.n,m:p.u===me?Math.floor(maxH):(p.m||0),me:p.u===me,f:p.f,d:p.d})).sort((a,b)=>(b.f?1e6-b.f:b.m)-(a.f?1e6-a.f:a.m));
   ctx.font='12px Rubik,sans-serif';ctx.textAlign='left';L2.slice(0,4).forEach((p,i)=>{const y=camY+128+i*16;ctx.fillStyle='#000a';ctx.fillRect(4,y-11,112,15);ctx.fillStyle=p.me?'#ffc531':p.d?'#ff8a8a':'#fff1e4';ctx.fillText(`${i+1}. ${p.n.slice(0,9)} ${p.f?'✓':p.m+'m'}`,8,y)})}
