@@ -148,6 +148,14 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 #ov{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:safe center;gap:12px;text-align:center;padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));background:#140a0bd9;overflow-y:auto}
 #ov.show{display:flex}
 #ov.clear{background:linear-gradient(#0000,#1a0a0acc 22%,#1a0a0acc 78%,#0000)}
+.btn.zenb{background:linear-gradient(#8a78e8,#4f3fa6);box-shadow:0 4px 0 #2a1f5c}
+#ov.zen{background:none;justify-content:flex-start;pointer-events:none}
+#ov.zen .zbar{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;width:100%;max-width:420px;gap:8px}
+#ov.zen .zbar .btn{font-size:15px;min-height:40px;padding:8px 12px;background:#ffffff26;box-shadow:none}
+#ov.zen .zbar .btn.gold{background:#7fd3c8;color:#10201e}
+#zinfo{font:14px Rubik,sans-serif;color:#fff6e0cc}
+.feel{display:flex;flex-direction:column;gap:10px;width:100%;max-width:320px}
+.difs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.difs .btn{font-size:15px;min-height:40px;padding:6px 14px}.difs .btn.on{background:#fff1e4;box-shadow:0 4px 0 #1a0f11}.difs .btn:disabled{opacity:.4}
 #ov.menu{background:linear-gradient(#0a0506aa,#0a050655 40%,#0a0506cc)}
 h1,h2,h3{font-family:'Lilita One',Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
 h1{font-size:clamp(44px,12vw,56px);color:var(--gold);text-shadow:0 4px 0 #7a1d08,0 0 30px #ff5a1f66}
@@ -284,6 +292,7 @@ const IC={
  iksir:'<svg viewBox="0 0 24 24"><path fill="#e8d6c0" d="M9 2h6v3l-1 1v2.2A7 7 0 1110 8.2V6L9 5z"/><path fill="#ff3d4f" d="M6.2 14a5.8 5.8 0 0011.6 0z"/><circle cx="10" cy="16" r="1.3" fill="#ffb3bd"/></svg>',
  ulti:'<svg viewBox="0 0 24 24"><path fill="#ffc531" d="M13 2L4 14h6l-1 8 9-12h-6z"/></svg>',
  iz:'<svg viewBox="0 0 24 24"><circle cx="18" cy="6" r="4" fill="#ffc531"/><circle cx="12" cy="11" r="3" fill="#ff8a3d" opacity=".8"/><circle cx="7" cy="15.5" r="2.2" fill="#ff4a12" opacity=".6"/><circle cx="3.5" cy="19.5" r="1.4" fill="#ff4a12" opacity=".4"/></svg>',
+ ay:'<svg viewBox="0 0 24 24"><path fill="#fff1c4" d="M14.5 3a9 9 0 108 12.6A7.5 7.5 0 0114.5 3z"/><circle cx="18" cy="5" r="1.2" fill="#fff"/></svg>',
  kupa:'<svg viewBox="0 0 24 24"><path fill="#ffc531" d="M6 3h12v5a6 6 0 01-12 0z"/><path fill="none" stroke="#ffc531" stroke-width="2" d="M6 5H3v2a3 3 0 003 3M18 5h3v2a3 3 0 01-3 3"/><path fill="#c98a00" d="M10.5 13h3v4h-3z"/><rect x="7" y="17" width="10" height="4" rx="1.5" fill="#e8a817"/><path fill="#fff6c8" d="M9 4.5h2v4.5a3 3 0 01-2-2z"/></svg>',
  gorev:'<svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="19" rx="3" fill="#e8d6c0"/><rect x="8" y="1.5" width="8" height="4" rx="1.5" fill="#8a6a4a"/><path d="M7.5 11l2 2 4-4M7.5 17h9" stroke="#3a7a3a" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',
  cark:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ffc531"/><path d="M12 12V2A10 10 0 0122 12zM12 12V22A10 10 0 012 12z" fill="#ff5a1f"/><circle cx="12" cy="12" r="3" fill="#fff"/></svg>',
@@ -382,6 +391,9 @@ const ACH=[
  {id:'l100',t:'Efsane Otti',d:'100. bölüme ulaş',v:()=>save.lvl,g:100,r:1000},
  {id:'u1',t:'Süper güç',d:'İlk ultini kullan',v:()=>save.stats.ulti||0,g:1,r:100},
  {id:'u25',t:'Ulti ustası',d:'25 kez ulti kullan',v:()=>save.stats.ulti||0,g:25,r:400},
+ {id:'zen10',t:'İç huzur',d:'Sakin Köşe\'de toplam 10 dakika geçir',v:()=>Math.floor((save.stats.zen||0)/60),g:10,r:200},
+ {id:'nefes',t:'Derin nefes',d:'3 nefes egzersizi tamamla',v:()=>save.stats.breath||0,g:3,r:150},
+ {id:'slam',t:'Yer sarsıntısı',d:'50 kez yere çakıl',v:()=>save.stats.slam||0,g:50,r:300},
  {id:'b10',t:'Dev kralı',d:'10 dev canavarın hepsini yen',v:()=>save.stats.boss||0,g:10,r:1500}];
 const achReady=()=>ACH.filter(a=>a.v()>=a.g&&!save.ach[a.id]).length;
 function achCheck(){if(!save.achN)save.achN={};for(const a of ACH)if(a.v()>=a.g&&!save.ach[a.id]&&!save.achN[a.id]){save.achN[a.id]=1;toast('Başarım açıldı: '+a.t+'!')}}
@@ -401,9 +413,9 @@ const MPOOL=[
 ];
 
 /* save */
-const DEF={name:'',tapD:'',wheelAd:'',coins:150,owned:['er'],sel:'er',trail:'ates',trails:['ates'],hb:{},runs:[],upg:{can:0,kristal:0,lav:0,ulti:0},pow:{iksir:1,kalkan:2,dondur:2,miknatis:2},lvl:1,stars:{},best:0,endBest:0,tops:[],xp:0,daily:{last:'',streak:0},wheel:'',mis:null,set:{snd:true,mus:true,vib:true},stats:{m:0,gem:0,nm:0,runs:0,wins:0,mon:0,boss:0,fever:0},ach:{},achN:{},tut:false};
+const DEF={name:'',tapD:'',wheelAd:'',coins:150,owned:['er'],sel:'er',dif:0,fails:{},feel:null,memo:null,trail:'ates',trails:['ates'],hb:{},runs:[],upg:{can:0,kristal:0,lav:0,ulti:0},pow:{iksir:1,kalkan:2,dondur:2,miknatis:2},lvl:1,stars:{},best:0,endBest:0,tops:[],xp:0,daily:{last:'',streak:0},wheel:'',mis:null,set:{snd:true,mus:true,vib:true},stats:{m:0,gem:0,nm:0,runs:0,wins:0,mon:0,boss:0,fever:0},ach:{},achN:{},tut:false};
 const clone=o=>JSON.parse(JSON.stringify(o));
-function merge(s){const d=clone(DEF);return{...d,...s,upg:{...d.upg,...(s.upg||{})},pow:{...d.pow,...(s.pow||{})},stars:{...(s.stars||{})},owned:Array.isArray(s.owned)?s.owned:d.owned,daily:{...d.daily,...(s.daily||{})},set:{...d.set,...(s.set||{})},stats:{...d.stats,...(s.stats||{})},tops:Array.isArray(s.tops)?s.tops:[],trails:Array.isArray(s.trails)?s.trails:['ates'],runs:Array.isArray(s.runs)?s.runs:[],hb:{...(s.hb||{})},ach:{...(s.ach||{})},achN:{...(s.achN||{})}}}
+function merge(s){const d=clone(DEF);return{...d,...s,upg:{...d.upg,...(s.upg||{})},pow:{...d.pow,...(s.pow||{})},stars:{...(s.stars||{})},owned:Array.isArray(s.owned)?s.owned:d.owned,daily:{...d.daily,...(s.daily||{})},set:{...d.set,...(s.set||{})},stats:{...d.stats,...(s.stats||{})},tops:Array.isArray(s.tops)?s.tops:[],trails:Array.isArray(s.trails)?s.trails:['ates'],runs:Array.isArray(s.runs)?s.runs:[],hb:{...(s.hb||{})},fails:{...(s.fails||{})},ach:{...(s.ach||{})},achN:{...(s.achN||{})}}}
 let save=clone(DEF);
 try{const s=JSON.parse(localStorage.getItem('tasyagmuru.v2')||'null');if(s)save=merge(s)}catch(e){}
 function persist(){try{localStorage.setItem('tasyagmuru.v2',JSON.stringify(save))}catch(e){}}
@@ -432,7 +444,7 @@ function nextToast(){const s=tq.shift();const e=$('toast');if(!s){tbusy=false;re
 /* state */
 let ulti=0,ultiT=0,ultiRdy=false,bannerS=null,hist=[],boss=null,bossDone=false,st='menu',mode='lvl',lvl=1,wi=0,WD=WORLDS[0],L,P,rocks,ledges,gems,parts,texts,rings,warns,trail,lava,camY,t,spawnT,gemT,maxH,pts,runCoins,shake,flash,flashC,slow,combo,comboT,maxMult,mile,lastM,hearts,maxHearts,inv,shieldT,freezeT,magT,usedCont,hits,ledgeTop,finishY,banner,bannerT,why,fever=0,recAl=false,nearAl=false,menuTaps=0,fires=[],mons=[],monT=5,bub=null,bubCd=0,idleT=0,rndT=0,thudT=0,winStars=0,winCoins=0,newBest=false,jumps=0,healM=0,xpGain=0,rankUp=false;
 
-function params(n){const k=1-.15*save.upg.lav,tt=(Math.min(n,MAXL)-1)/(MAXL-1),q=1+35*Math.pow(tt,.85);return{q,target:Math.round(22+n*1.5),spawn:Math.max(.85,2.3-q*.045),big:Math.min(.25,.02+q*.007),lv0:(4+q*.45)*k,la:(.08+q*.008)*k,cap:(14+q*.5)*k,maxR:Math.min(32,20+q*.4),bomb:n>=4?Math.min(.14,.03+q*.003):0,gold:.07,fire:n>=2?Math.min(.22,.06+q*.005):0,monMax:2+(n>=25)+(n>=60)+(n>=85)}}
+function params(n){const k=1-.15*save.upg.lav,tt=(Math.min(n,MAXL)-1)/(MAXL-1),q=(1.3+38*Math.pow(tt,.8))*(1+.32*(save.dif||0));return{q,target:Math.round(22+n*1.5),spawn:Math.max(.85-.1*(save.dif||0),2.3-q*.045),big:Math.min(.25,.02+q*.007),lv0:(4+q*.45)*k,la:(.08+q*.008)*k,cap:(14+q*.5)*k,maxR:Math.min(32,20+q*.4),bomb:n>=4?Math.min(.14,.03+q*.003):0,gold:.07,fire:n>=2?Math.min(.22,.06+q*.005):0,monMax:2+(n>=25)+(n>=60)+(n>=85)+(save.dif||0)}}
 function addRock(x,y,r,vy,type){const m=r*r/225,pal=WD.rocks||PAL[WD.obj]||PAL.rock,c=type==='gold'?['#e8a817','#ffe07a','#9a6a00']:type==='bomb'?['#3a2a2a','#5a4040','#1e1414']:pal[Math.floor(Math.random()*pal.length)];
   rocks.push({x,y,vx:rnd(-30,30),vy:vy||0,r,m,im:1/m,ang:rnd(0,6.28),c,type:type||'n',k:WD.obj,sub:Math.floor(Math.random()*3),fuse:-1,touch:false,used:false,dead:false,sp:[0,1,2].map(()=>({a:rnd(0,6.28),d:rnd(.2,.6),s:rnd(.12,.25)})),nm:false,inL:false})}
 function genLedges(){
@@ -445,16 +457,16 @@ let sz=0,ltT=6;
 function setWorld(i,z){wi=i;sz=z||0;const b=WORLDS[i],Z=SEZ[sz];if(!sz){WD=b;return}
   WD=Object.assign({},b,{bg:b.bg.map((c,j)=>mix(c,Z.bg[j],Z.f)),wall:b.wall.map(c=>mix(c,Z.bg[0],Z.f*.55)),rim:b.rim.map(c=>Z.rim?mix(c,Z.rim,.55):mix(c,Z.bg[1],Z.f*.35)),dark:cl(b.dark+(Z.dk||0),.05,.6),sz:Z})}
 function reset(n,md){
-  mode=md||'lvl';lvl=n;L=params(n);setWorld(mode==='end'?0:wOf(n),mode==='end'?0:sOf(n));const c=ch();
-  P={x:W/2,y:-15,vx:0,vy:0,r:15,m:1.1,im:1/1.1,ground:0,air:c.air,sq:0,dead:false,c,blink:0,jet:0,mood:'happy',moodT:0};boss=null;bossDone=false;ulti=0;ultiT=0;ultiRdy=false;bannerS=null;hist=[];P.flip=0;P.flipN=1;P.flipD=1;mons=[];monT=5;
-  maxHearts=100+25*(c.can-3+save.upg.can);hearts=maxHearts;fever=0;recAl=false;nearAl=false;fires=[];bub=null;bubCd=0;idleT=0;rndT=0;
+  mode=md||'lvl';lvl=n;L=params(n);assistOn=mode==='lvl'&&(save.fails[n]||0)>=3&&(save.dif||0)<2;if(assistOn){L.lv0*=.82;L.la*=.82;L.cap*=.88;L.spawn*=1.15}windV=0;windT=12;windW=0;setWorld(mode==='end'?0:wOf(n),mode==='end'?0:sOf(n));const c=ch();
+  P={x:W/2,y:-15,vx:0,vy:0,r:15,m:1.1,im:1/1.1,ground:0,air:c.air,sq:0,dead:false,c,blink:0,jet:0,mood:'happy',moodT:0};boss=null;bossDone=false;ulti=0;ultiT=0;ultiRdy=false;bannerS=null;hist=[];P.flip=0;P.flipN=1;P.flipD=1;P.slam=false;P.ph=0;P.pvy=0;mons=[];monT=5;
+  maxHearts=100+25*(c.can-3+save.upg.can);if(save.dif===2)maxHearts=Math.round(maxHearts*.75);hearts=maxHearts;fever=0;recAl=false;nearAl=false;fires=[];bub=null;bubCd=0;idleT=0;rndT=0;
   rocks=[];ledges=[];gems=[];parts=[];texts=[];rings=[];warns=[];trail=[];
   lava=260;t=0;spawnT=1.4;gemT=1.5;maxH=0;pts=0;runCoins=0;shake=0;flash=0;flashC='#ff2a2a';slow=0;combo=0;comboT=0;maxMult=1;mile=0;lastM=0;healM=0;
   inv=0;shieldT=c.id==='komutan'?5:0;freezeT=0;magT=0;usedCont=false;hits=0;jumps=0;
-  finishY=mode==='end'?-1e9:-L.target*M2;ledgeTop=-40;camY=P.y-VH*.6;genLedges();banner=2.4;bannerS=null;bannerT=mode==='end'?'Sonsuz mod':'Bölüm '+lvl;
+  finishY=mode==='end'?-1e9:-L.target*M2;ledgeTop=-40;camY=P.y-VH*.6;genLedges();banner=2.4;bannerS=null;bannerT=mode==='end'?'Sonsuz mod':'Bölüm '+lvl;if(assistOn)bannerS='Otti yardımı: '+WD.sivi+' daha yavaş';
   [60,300].forEach(x=>addRock(x,-24,22));
 }
-function startLevel(n,md){reset(n,md);st='play';hideOv();buildPows();talk('start',true);if(mode==='lvl'&&lvl%10===0)setTimeout(()=>toast('Sezon finali: yolda dev canavar var!'),900);save.stats.runs++;beep(330,.12,'triangle',.06,660);music(true)}
+function startLevel(n,md){reset(n,md);st='play';hideOv();buildPows();talk('start',true);if(mode==='lvl'&&lvl%10===0)setTimeout(()=>toast('Sezon finali: yolda dev canavar var!'),900);save.stats.runs++;beep(330,.12,'triangle',.06,660);music(true);if(mode==='lvl'&&lvl>=3&&!save.tSlam)setTimeout(()=>toast('Yeni hareket: havadayken parmağını aşağı kaydır, yere çakıl!'),1500);if(mode==='lvl'&&lvl===30)setTimeout(()=>toast('Bu sezondan sonra rüzgar var, okları izle!'),2600)}
 
 /* fx */
 function burst(x,y,n,c,sp,up,glow){for(let i=0;i<n;i++){const a=rnd(0,6.28),v=rnd(.3,1)*sp;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-(up||0),l:rnd(.4,.9),m:.9,c,s:rnd(1.5,4),gl:glow})}}
@@ -501,7 +513,7 @@ function logRun(won){const m=Math.floor(maxH);if(mode==='lvl'&&m>(save.hb[lvl]||
 function grantXp(extra){xpGain=score()+(extra||0);const r0=rankOf(save.xp);save.xp+=xpGain;const r1=rankOf(save.xp);rankUp=r1>r0;
   if(rankUp){const c=r1*25;save.coins+=c;setTimeout(()=>{toast('Rütbe atladın: '+RANKS[r1]+'! +'+c+' altın');confetti(60)},1200)}}
 function die(kind){
-  P.dead=true;st='dead';why=kind;shake=calm?0:16;music(false);
+  P.dead=true;st='dead';why=kind;if(mode==='lvl')save.fails[lvl]=(save.fails[lvl]||0)+1;shake=calm?0:16;music(false);
   burst(P.x,P.y,44,P.c.renk[0],380,120);beep(220,.5,'sawtooth',.08,55);vib(200);
   newBest=score()>save.best;if(newBest)save.best=score();logRun(false);
   if(mode==='end'){const m=Math.floor(maxH);if(m>save.endBest)save.endBest=m;save.tops.push({s:score(),m,d:today()});save.tops.sort((a,b)=>b.s-a.s);save.tops=save.tops.slice(0,5)}
@@ -510,8 +522,8 @@ function die(kind){
 }
 function win(){
   st='win';music(false);talk('win',true);winStars=hits===0?3:hits===1?2:1;const prev=save.stars[lvl]||0;
-  let reward=10+lvl*3+winStars*5;if(lvl%10===0&&prev===0){reward+=150;setTimeout(()=>toast((lvl/10)+'. sezon tamamlandı! +150'),1500)}
-  runCoins+=reward;winCoins=runCoins;save.stats.wins++;mprog('win',1);
+  let reward=Math.round((10+lvl*3+winStars*5)*difM());if(lvl%10===0&&prev===0){reward+=150;setTimeout(()=>toast((lvl/10)+'. sezon tamamlandı! +150'),1500)}
+  runCoins+=reward;winCoins=runCoins;save.stats.wins++;mprog('win',1);delete save.fails[lvl];save.memo={l:lvl,s:winStars,d:today()};
   save.stars[lvl]=Math.max(prev,winStars);save.lvl=Math.max(save.lvl,Math.min(MAXL,lvl+1));
   newBest=score()>save.best;if(newBest)save.best=score();logRun(true);grantXp(50);bank();
   flash=.6;flashC='#fff3c4';confetti(140);ring(P.x,P.y,'#ffc531');ring(P.x,P.y,'#fff');
@@ -587,12 +599,12 @@ function boxCol(b,l){
   if(b===P&&ny<-.45)ground();
 }
 function thud(x,y,v){if(thudT>0||Math.abs(y-camY-VH/2)>VH)return;thudT=.08;beep(70+Math.random()*30,.14,'triangle',Math.min(.09,v/9000));burst(x,y,4,WD.emb,80)}
-function ground(o){P.ground=.1;P.air=P.c.air;
+function ground(o){if(st==='play'){if(P.slam)shock();else if(P.ground<=0&&P.pvy>420)for(let i=0;i<8;i++){const sd=i%2?1:-1;parts.push({x:P.x+sd*4,y:P.y+P.r,vx:sd*rnd(30,110),vy:-rnd(10,60),l:rnd(.25,.45),m:.45,c:'rgba(225,205,185,.6)',s:rnd(2,3.5)})}}P.ground=.1;P.air=P.c.air;
   if(o&&o.type==='gold'&&!o.used&&st==='play'){o.used=true;const c=8;runCoins+=c;popEl('cn');addPts(8,o.x,o.y-o.r-10,'Altın taş! +'+c);burst(o.x,o.y-o.r,24,'#ffd23f',220,60,1);ring(o.x,o.y,'#ffd23f');mprog('gold',1);
     [0,4,7,12].forEach((n,i)=>setTimeout(()=>beep(880*Math.pow(2,n/12),.08,'square',.04),i*50))}}
 
 function update(dt){
-  const live=st==='play';thudT-=dt;
+  const live=st==='play';thudT-=dt;if(P)P.pvy=P.vy;
   if(live){
     if(P.flip>0){P.flip+=dt/(.42*P.flipN);if(P.flip>=1)P.flip=0}
     if(ultiT>0){ultiT-=dt;if(ultiT<=0){say(W/2,camY+VH*.35,'Ulti bitti','#fff1e4',20);P.moodT=0}
@@ -601,6 +613,7 @@ function update(dt){
       for(const m of mons)if(!m.dead&&Math.hypot(m.x-P.x,m.y-P.y)<m.r+P.r+6){m.dead=true;burst(m.x,m.y,36,'#ffb23f',300,60,1);ring(m.x,m.y,'#ff4d8d');addPts(10,m.x,m.y-24,'Ezdin! +10','#ff4d8d');save.stats.mon=(save.stats.mon||0)+1;mprog('mon',1)}
       for(const f of fires)if(!f.dead&&Math.hypot(f.x-P.x,f.y-P.y)<f.r+P.r+6){f.dead=true;burst(f.x,f.y,20,'#ffb23f',220,0,1)}}
     hist.push(P.x,P.y);if(hist.length>16)hist.splice(0,2);
+    P.ph+=P.ground>0?Math.abs(P.vx)*dt*.09:dt*12;sessT+=dt;windUpd(dt);if(P.slam&&Math.random()<dt*60)parts.push({x:P.x+rnd(-8,8),y:P.y-P.r,vx:0,vy:-60,l:.25,m:.25,c:'rgba(255,240,220,.6)',s:rnd(2,4)});
     P.moodT-=dt;if(P.moodT<=0){P.mood=lava-P.y<140?'scared':(mons.some(m=>Math.hypot(m.x-P.x,m.y-P.y)<120)||(boss&&Math.hypot(boss.x-P.x,boss.y-P.y)<190))?'angry':(fever>0||(comboT>0&&combo>=4))?'joy':'happy'}
     t+=dt;spawnT-=dt;banner-=dt;if(WD.sz&&WD.sz.lt){ltT-=dt;if(ltT<=0){ltT=rnd(5,11);flash=.35;flashC=WD.sz.lt;shake=Math.max(shake,3);beep(55,.7,'sawtooth',.05,30);beep(80,.5,'triangle',.05,40)}}
 inv=Math.max(0,inv-dt);shieldT=Math.max(0,shieldT-dt);freezeT=Math.max(0,freezeT-dt);magT=Math.max(0,magT-dt);
@@ -690,7 +703,7 @@ inv=Math.max(0,inv-dt);shieldT=Math.max(0,shieldT-dt);freezeT=Math.max(0,freezeT
   const tgt=st==='menu'?40-VH:Math.min(P.y-VH*.58,110-VH);camY+=(tgt-camY)*Math.min(1,dt*5);
 }
 function tick(dt){
-  for(const p of parts){if(p.fl){p.vy-=160*dt;p.vx*=.95}else if(p.cf){p.vy=Math.min(p.vy+60*dt,160);p.vx+=Math.sin(p.l*4)*30*dt;p.a+=p.va*dt}else if(p.sn){p.vx=Math.sin(p.l*2+p.s)*20}else p.vy+=600*dt*(p.ember?-.05:p.fw?.25:1);p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt}parts=parts.filter(p=>p.l>0);
+  for(const p of parts){if(p.fl){p.vy-=160*dt;p.vx*=.95}else if(p.cf){p.vy=Math.min(p.vy+60*dt,160);p.vx+=Math.sin(p.l*4)*30*dt;p.a+=p.va*dt}else if(p.wl){}else if(p.sn){p.vx=Math.sin(p.l*2+p.s)*20}else p.vy+=600*dt*(p.ember?-.05:p.fw?.25:1);p.x+=p.vx*dt;p.y+=p.vy*dt;p.l-=dt}parts=parts.filter(p=>p.l>0);
   for(const x of texts){x.y-=40*dt;x.l-=dt;x.b=Math.min(1,x.b+dt*8)}texts=texts.filter(x=>x.l>0);
   for(const r of rings){r.r+=220*dt;r.l-=dt}rings=rings.filter(r=>r.l>0);
   for(const p of trail)p.l-=dt;trail=trail.filter(p=>p.l>0);
@@ -709,10 +722,16 @@ function tick(dt){
 function circ(g,x,y,r){g.beginPath();g.arc(x,y,r,0,6.2832)}
 function hash(n){const s=Math.sin(n*127.1)*43758.5453;return s-Math.floor(s)}
 function starPath(g,x,y,R){g.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,r=i%2?R*.45:R;g.lineTo(x+Math.cos(a)*r,y+Math.sin(a)*r)}g.closePath()}
-function drawSoldier(g,x,y,r,c,lx,ly,sq,blink,mood){mood=mood||'happy';
+function drawSoldier(g,x,y,r,c,lx,ly,sq,blink,mood,an){mood=mood||'happy';
   const k=r/15;g.save();g.translate(x,y);
   g.fillStyle='rgba(0,0,0,.3)';g.beginPath();g.ellipse(0,r*.95,r*.8,r*.22,0,0,6.28);g.fill();
   g.scale(1+sq*.6,1-sq*.6);
+  {const A=an||{};let sp=6.4*k,fy=r*1.0,s1=0,hy=5*k,hs=0;
+   if(A.slam){sp=4.5*k;fy=r*.82;hy=1*k}
+   else if(A.air){if(A.vy<0){sp=5.2*k;fy=r*.86;hy=7*k}else{const d=Math.min(1,A.vy/650);sp=(6.4+2.6*d)*k;fy=r*1.0+d*2.5*k;hy=(5-6*d)*k;hs=Math.sin(A.ph*1.3)*3*k*d}}
+   else if(A.ph)s1=Math.sin(A.ph)*3.2*k;
+   for(const sd of[-1,1]){const st=sd*s1,fx=sd*sp+st,yy=fy-Math.max(0,Math.sin((A.ph||0)+(sd>0?Math.PI:0)))*(A.air?0:Math.min(2.4*k,Math.abs(s1)));g.fillStyle='#2b211e';g.beginPath();g.ellipse(fx,yy,4.8*k,3.3*k,0,0,6.28);g.fill();g.fillStyle='rgba(255,255,255,.2)';g.beginPath();g.ellipse(fx-1.2*k,yy-1.3*k,2.2*k,1*k,0,0,6.28);g.fill()}
+   g.fillStyle=c.renk[1];g.strokeStyle='#1a1416';g.lineWidth=1.2*k;for(const sd of[-1,1]){circ(g,sd*(r+1.4*k),hy+sd*hs-(A.air?0:sd*s1*.4),3.5*k);g.fill();g.stroke()}}
   if(c.id==='komutan'){g.fillStyle='#e0303f';g.beginPath();g.ellipse(2*k,-r-4*k,3.2*k,7*k,.3,0,6.28);g.fill()}
   if(c.id==='keskin'){g.strokeStyle='#1a1416';g.lineWidth=1.5*k;g.beginPath();g.moveTo(6*k,-r);g.lineTo(9*k,-r-8*k);g.stroke();circ(g,9*k,-r-8*k,1.8*k);g.fillStyle='#ff3d4f';g.fill()}
   circ(g,0,0,r);g.fillStyle='#1a1416';g.fill();
@@ -960,12 +979,12 @@ function draw(){
       ctx.lineWidth=3;for(let i=0;i<3;i++){ctx.strokeStyle=i===1?U.c:'#ffd23f';ctx.beginPath();const a0=now*.006*(i%2?-1:1)+i*2.1;ctx.arc(P.x,P.y,P.r*big+8+i*5,a0,a0+1.6);ctx.stroke()}
       if(Math.sin(now*.03)>.6){ctx.strokeStyle='#fff6c0';ctx.lineWidth=1.6;ctx.beginPath();let lx=P.x,ly=P.y;const la=rnd(0,6.28);ctx.moveTo(lx,ly);for(let j=1;j<5;j++){lx=P.x+Math.cos(la)*j*12+rnd(-6,6);ly=P.y+Math.sin(la)*j*12+rnd(-6,6);ctx.lineTo(lx,ly)}ctx.stroke()}ctx.restore()}
     if((P.flip>0||ultiT>0)&&hist.length>=8){for(let i=0;i<hist.length-4;i+=4){ctx.globalAlpha=.12+i*.012;drawSoldier(ctx,hist[i],hist[i+1],P.r*big,P.c,0,0,0,false,P.mood)}ctx.globalAlpha=1}
-    if(!(inv>0&&ultiT<=0&&Math.sin(now*.04)>.3)){const sp=Math.hypot(P.vx,P.vy)||1,fa=P.flip>0?P.flipD*(1-Math.pow(1-P.flip,2))*6.2832*P.flipN:0;ctx.save();if(fa){ctx.translate(P.x,P.y);ctx.rotate(fa);ctx.translate(-P.x,-P.y)}drawSoldier(ctx,P.x,P.y,P.r*big,P.c,P.vx/sp*2.2,cl(P.vy/sp*2.2,-2,2.5),P.sq,P.blink>0,P.mood);ctx.restore()}
+    if(!(inv>0&&ultiT<=0&&Math.sin(now*.04)>.3)){const sp=Math.hypot(P.vx,P.vy)||1,fa=P.flip>0?P.flipD*(1-Math.pow(1-P.flip,2))*6.2832*P.flipN:0;ctx.save();if(fa){ctx.translate(P.x,P.y);ctx.rotate(fa);ctx.translate(-P.x,-P.y)}const lk=lookAt();drawSoldier(ctx,P.x,P.y,P.r*big,P.c,lk?lk[0]:P.vx/sp*2.2,lk?lk[1]:cl(P.vy/sp*2.2,-2,2.5),P.sq-Math.min(.1,Math.abs(P.vy)/9000),P.blink>0,P.mood,{air:P.ground<=0,vy:P.vy,ph:P.ph,slam:P.slam});ctx.restore()}
     if(P.air>0&&P.ground<=0){ctx.fillStyle='#ffd23f';for(let i=0;i<P.air;i++){circ(ctx,P.x-P.r-4,P.y+2-i*6,2.5);ctx.fill();circ(ctx,P.x+P.r+4,P.y+2-i*6,2.5);ctx.fill()}}
     if(shieldT>0){ctx.globalAlpha=shieldT<2&&Math.sin(now*.03)>0?.25:.6;ctx.strokeStyle='#5fd0ff';ctx.lineWidth=3;circ(ctx,P.x,P.y,P.r+9);ctx.stroke();ctx.fillStyle='rgba(95,208,255,.15)';ctx.fill();
       ctx.strokeStyle='#e8fbff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(P.x,P.y,P.r+9,now*.004,now*.004+1);ctx.stroke();ctx.globalAlpha=1}
   }
-  for(const p of parts){ctx.globalAlpha=Math.min(1,p.l/p.m*2);ctx.fillStyle=p.c;if(p.cf){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()}else if(p.fl){const f=p.l/p.m,T=p.tc||TRAILS.ates.c;ctx.fillStyle=f>.7?T[0]:f>.4?T[1]:T[2];ctx.globalCompositeOperation='lighter';circ(ctx,p.x,p.y,p.s*(.35+f));ctx.fill();ctx.globalCompositeOperation='source-over'}else if(p.bb){ctx.strokeStyle=p.c;ctx.lineWidth=1.2;circ(ctx,p.x,p.y,p.s);ctx.stroke()}else if(p.gl){ctx.globalCompositeOperation='lighter';circ(ctx,p.x,p.y,p.s*1.6);ctx.fill();ctx.globalCompositeOperation='source-over'}else{circ(ctx,p.x,p.y,p.s);ctx.fill()}}ctx.globalAlpha=1;
+  for(const p of parts){ctx.globalAlpha=Math.min(1,p.l/p.m*2);ctx.fillStyle=p.c;if(p.cf){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.a);ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore()}else if(p.fl){const f=p.l/p.m,T=p.tc||TRAILS.ates.c;ctx.fillStyle=f>.7?T[0]:f>.4?T[1]:T[2];ctx.globalCompositeOperation='lighter';circ(ctx,p.x,p.y,p.s*(.35+f));ctx.fill();ctx.globalCompositeOperation='source-over'}else if(p.wl){ctx.fillRect(p.x-14,p.y,28,1.3)}else if(p.bb){ctx.strokeStyle=p.c;ctx.lineWidth=1.2;circ(ctx,p.x,p.y,p.s);ctx.stroke()}else if(p.gl){ctx.globalCompositeOperation='lighter';circ(ctx,p.x,p.y,p.s*1.6);ctx.fill();ctx.globalCompositeOperation='source-over'}else{circ(ctx,p.x,p.y,p.s);ctx.fill()}}ctx.globalAlpha=1;
   for(const r of rings){ctx.globalAlpha=r.l/.6;ctx.strokeStyle=r.c;ctx.lineWidth=4*r.l/.6+1;circ(ctx,r.x,r.y,r.r);ctx.stroke()}ctx.globalAlpha=1;
   if(WD.sz&&WD.sz.w)drawWeather(now);
   drawLava(now);drawFg();lighting(sx,sy);vignette(now);drawBubble();
@@ -1016,14 +1035,19 @@ function show(name,arg){
   if(name==='main'){
     if(!save.name)return show('name');
     if(needDaily())return show('daily');
+    if(!save.feel||save.feel.d!==today())return show('feel');
     const c=ch(),n=Math.min(save.lvl,MAXL),r=rankOf(save.xp),lo=rankXp(r),hi=rankXp(r+1),mr=misReady();ov.className='show menu';
     h=`${wallet()}<h1 style="font-size:clamp(64px,18vw,84px)">Otti</h1><div class="say" style="justify-content:center;flex-direction:column"><p class="sb" id="msb" style="flex:none;max-width:320px">${esc(menuLine())}</p><canvas class="hero" id="mhero" data-c="${c.id}" width="280" height="280" title="Otti'ye dokun"></canvas></div><p class="who">${c.ad}</p>
     <div class="rank">Rütbe: <b>${RANKS[r]}</b>${r<RANKS.length-1?` · sonraki ${RANKS[r+1]}`:''}<div class="rbar"><i style="width:${r<RANKS.length-1?Math.min(100,(save.xp-lo)/(hi-lo)*100):100}%"></i></div></div>
     <button class="btn go" data-a="lvl" data-v="${n}">Bölüm ${n} oyna</button>
+    <div class="difs">${DIFS.map((d,i)=>`<button class="btn${(save.dif||0)===i?' on':''}" style="color:${(save.dif||0)===i?'#1a0f11':d.c}" data-a="dif" data-v="${i}" ${i===2&&save.lvl<15?'disabled':''} title="${d.d}">${d.ad}</button>`).join('')}</div>
     <button class="btn blue" data-a="endless">Sonsuz mod · rekor ${save.endBest} m</button>
+    <button class="btn zenb" data-a="zen">${IC.ay} Sakin Köşe · kafa reset</button>
     <div class="row"><button class="btn" data-a="levels">Bölümler</button><button class="btn" data-a="chars">Savaşçılar</button><button class="btn" data-a="shop">Mağaza</button></div>
     <div class="row"><button class="btn" data-a="missions">${IC.gorev} Görevler${mr?`<span class="dot">${mr}</span>`:''}</button><button class="btn" data-a="scores">${IC.kupa} Skor tablosu</button><button class="btn" data-a="ach">${IC.kupa} Başarımlar${achReady()?`<span class="dot">${achReady()}</span>`:''}</button><button class="btn" data-a="wheel">${IC.cark} Çark${wheelFree()?'<span class="dot">1</span>':''}</button><button class="btn" data-a="settings" aria-label="Ayarlar">${IC.ayar}</button></div>
     ${APP?'':`<button class="btn" data-a="donate">${IC.can} Bağış yap</button>`}`}
+  if(name==='feel'){ov.className='show menu';h=`${ottiSay(`Bugün nasılsın ${esc(nm())}? Söyle, günümüzü ona göre ayarlayayım.`,'happy')}<div class="feel">${Object.entries(FEEL).map(([k,f])=>`<button class="btn${k==='yor'?' zenb':''}" data-a="feel" data-v="${k}">${f.ic} ${f.t}</button>`).join('')}</div><button class="btn" style="opacity:.7" data-a="feel" data-v="skip">Geç</button>`}
+  if(name==='feelR'){const f=FEEL[arg];ov.className='show menu';h=`${ottiSay(esc(f.say),'joy')}${arg==='yor'?`<button class="btn zenb" data-a="zen">${IC.ay} Sakin Köşe'ye git</button><button class="btn" data-a="main">Yine de oyna</button>`:arg==='en'?'<button class="btn gold" data-a="dif" data-v="1">Zor modu aç</button><button class="btn" data-a="main">Normal kalsın</button>':'<button class="btn go" data-a="main">Hadi başlayalım!</button>'}`}
   if(name==='donate'){
     h=`<h2>Bağış yap</h2><p>Oyunu sevdiysen geliştiriciye destek olabilirsin. Her bağış yeni dünyalar, karakterler ve bölümler demek.</p><div class="cards">${DON.map((d,i)=>`<div class="card"><div class="ic">${IC.can}</div><div><b>${d.t}</b><span>${d.d}</span></div>${DONATE_URL?`<a class="btn gold" style="text-decoration:none" href="${DONATE_URL}" target="_blank" rel="noopener">${d.p}</a>`:`<button class="btn gold" data-a="don">${d.p}</button>`}</div>`).join('')}</div>
     <div class="dnote">${DONATE_URL?'Butona basınca güvenli bağış sayfası açılır.':'Bağış bağlantısı henüz eklenmedi, bu butonlar şimdilik para çekmez. Geliştirici kendi bağış linkini (Buy Me a Coffee, Patreon, Papara vb.) eklediğinde buradan açılacak.'}</div>${back}`}
@@ -1071,7 +1095,7 @@ function show(name,arg){
     const ttl=why==='lava'?WD.sivi+' seni yuttu':why==='boom'?'Patlamada kaldın':why==='fire'?'Ateş topu seni vurdu':why==='mon'?'Canavar seni yakaladı':'Taşın altında kaldın';
     h=`<h2 class="bad">${ttl}</h2><div class="big">${score()}</div><p style="color:var(--gold);font-weight:700">${newBest?'Yeni rekor!':'Rekor '+save.best}</p>
     <p>${mode==='end'?`${Math.floor(maxH)} m tırmandın. En iyin ${save.endBest} m.`:`${Math.floor(maxH)}/${L.target} m tırmandın. Bitişe ${Math.max(0,L.target-Math.floor(maxH))} m kaldı!`}</p><p class="note">+${xpGain} rütbe puanı</p>${ottiSay(deadLine(),'sad')}
-    ${usedCont?'':'<button class="btn gold" data-a="cont">Reklam izle, devam et</button>'}
+    ${deadZen?'<button class="btn zenb" data-a="zen">'+IC.ay+' Sakin Köşe\'ye git</button>':''}${usedCont?'':'<button class="btn gold" data-a="cont">Reklam izle, devam et</button>'}
     <div class="row"><button class="btn go" data-a="restart">Tekrar dene</button><button class="btn" data-a="quit">Ana menü</button></div><button class="btn" data-a="share">Skorunu paylaş</button>${wallet()}`}
   if(name==='ad'){h=`<h2>Reklam</h2><div class="big" id="adc">3</div><p class="note">Tarayıcı sürümü: uygulamada burada gerçek ödüllü reklam oynar.</p>`;
     let n=3;const iv=setInterval(()=>{n--;const e=$('adc');if(e)e.textContent=n;if(n<=0){clearInterval(iv);window.ottiReward(arg||'cont',true)}},1000)}
@@ -1079,7 +1103,7 @@ function show(name,arg){
   if(name==='win'){ov.className='show clear win';
     h=`<div class="sun"></div><div class="sun b"></div><h2 class="rainbow">Bölüm ${lvl} tamam!</h2><div class="stars">${[1,2,3].map(i=>`<span class="${i<=winStars?'on':''}">★</span>`).join('')}</div>
     <div class="big" id="wsc">0</div>${newBest?'<p style="color:var(--gold);font-weight:700">Yeni rekor!</p>':''}<div class="earn">${IC.coin} +<span id="wco">0</span></div>${winX2?'<p style="color:var(--gold);font-weight:700">Altın 2 katına çıktı!</p>':'<button class="btn blue" data-a="x2">Reklam izle, altını 2 katına çıkar</button>'}<p class="note">+${xpGain} rütbe puanı</p>
-    ${ottiSay(winStars<3?`Harika takımız ${esc(nm())}! Hiç can kaybetmeden bitirirsek 3 yıldız alırız.`:`Kusursuz ${esc(nm())}! Sen bir efsanesin!`,'joy')}
+    ${ottiSay(sessT>1500&&!breakTold?(breakTold=true,`${Math.round(sessT/60)} dakikadır oynuyoruz ${esc(nm())}. Harika gidiyorsun! Gözlerini biraz dinlendirmeyi unutma.`):winStars<3?`Harika takımız ${esc(nm())}! Hiç can kaybetmeden bitirirsek 3 yıldız alırız.`:`Kusursuz ${esc(nm())}! Sen bir efsanesin!`,'joy')}
     <div class="row">${lvl<MAXL?'<button class="btn go" data-a="next">Sonraki bölüm</button>':''}<button class="btn" data-a="quit">Ana menü</button></div><button class="btn" data-a="share">Skorunu paylaş</button>`}
   ov.innerHTML=h;
   if(name==='main'||name==='dead'||name==='win')setTimeout(achCheck,600);
@@ -1091,8 +1115,9 @@ function countUp(id,to,ms,coin){const t0=performance.now();let lastN=-1;(functio
   if(coin&&n!==lastN&&Math.floor(n/5)!==Math.floor(lastN/5))beep(1200+p*600,.03,'square',.025);lastN=n;if(p<1)requestAnimationFrame(f)})()}
 function hideOv(){ov.className='';ov.innerHTML=''}
 function menuLine(){ensureMis();const r=misReady();if(r)return `${nm()}, ${r} görevimiz tamamlandı! Ödülü almaya gidelim mi?`;if(wheelFree())return `Çarkı çevirmeye ne dersin ${nm()}? Bugün ücretsiz!`;
+  {const bm=brainMenu();if(bm)return bm}
   if(save.daily.streak>1&&Math.random()<.4)return `${save.daily.streak}. gün üst üste geldin ${nm()}! Seni çok seviyorum.`;return MENU_LINES[Math.floor(Math.random()*MENU_LINES.length)].replace('{ad}',nm())}
-function deadLine(){const left=mode==='lvl'?Math.max(0,L.target-Math.floor(maxH)):0;const n=esc(nm());
+function deadLine(){const bd=brainDead();deadZen=!!(bd&&bd.zen);if(bd)return bd.t;const left=mode==='lvl'?Math.max(0,L.target-Math.floor(maxH)):0;const n=esc(nm());
   if(mode==='lvl'&&left<=8)return `Bitişe sadece ${left} m kaldı ${n}! Bir daha deneyelim, bu sefer olacak.`;
   return `Üzülme ${n}! Bir ipucu: ${TIPS[Math.floor(Math.random()*TIPS.length)]}`}
 const ottiSay=(t,m)=>`<div class="say"><canvas data-c="${ch().id}" data-m="${m||'happy'}" width="168" height="168"></canvas><p class="sb">${t}</p></div>`;
@@ -1118,6 +1143,10 @@ ov.addEventListener('click',e=>{if(e.target.id==='mhero'){const h=e.target;h.cla
     if(menuTaps===5&&save.tapD!==today()){save.tapD=today();save.coins+=10;persist();confetti(40);toast('Gizli ödül: +10 altın!')}return}
   const b=e.target.closest('[data-a]');if(!b||b.disabled)return;audioInit();beep(600,.05,'square',.03);act(b.dataset.a,b.dataset.v,b)});
 function act(a,v,el){
+  if(st==='zen'){if(a==='main'||a==='zenx')return zenExit();if(a==='breath')return zenBreath();return}
+  if(a==='zen'){xpGain=0;winX2=false;bank();return zenStart()}
+  if(a==='feel'){save.feel={d:today(),v:v==='skip'?'':v};persist();return v==='skip'?show('main'):show('feelR',v)}
+  if(a==='dif'){const d=+v;if(d===2&&save.lvl<15){toast('Kâbus 15. bölümden sonra açılır');return}save.dif=d;persist();toast(DIFS[d].ad+' mod · '+DIFS[d].d);return show('main')}
   if(a!=='reset')resetArm=false;
   if(a==='lvl')return startLevel(+v);
   if(a==='endless')return startLevel(1,'end');
@@ -1168,11 +1197,16 @@ function music(on){
 }
 
 /* input */
-cv.addEventListener('pointerdown',e=>{e.preventDefault();audioInit();const r=cv.getBoundingClientRect();jump((e.clientX-r.left)/r.width*W)});
+cv.addEventListener('pointerdown',e=>{e.preventDefault();audioInit();const r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*W,y=(e.clientY-r.top)/r.height*VH;
+  if(st==='zen')return zenTap(x,y);const air=st==='play'&&P.ground<=0&&P.air>0;jump(x);pdn={y:e.clientY,t:performance.now(),air,h:r.height}});
+cv.addEventListener('pointermove',e=>{if(!pdn||st!=='play')return;if(performance.now()-pdn.t>320){pdn=null;return}if((e.clientY-pdn.y)/pdn.h*VH>36){if(pdn.air)P.air++;pdn=null;slam()}});
+addEventListener('pointerup',()=>{pdn=null});
 addEventListener('keydown',e=>{const k=e.key;
+  if(st==='zen'){if(k==='Escape')zenExit();return}
   if(k==='Escape'||k==='p'){if(st==='play'){st='pause';music(false);show('pause')}else if(st==='pause')act('resume');return}
   if(st!=='play')return;
   if(k==='1'||k==='2'||k==='3'||k==='4')return usePow(Object.keys(POW)[+k-1]);if(k==='u'||k==='5')return usePow('ulti');
+  if(k==='ArrowDown'||k==='s'){e.preventDefault();return slam()}
   let x=null;if(k===' '||k==='ArrowUp'||k==='w')x=P.x;else if(k==='ArrowLeft'||k==='a')x=P.x-120;else if(k==='ArrowRight'||k==='d')x=P.x+120;
   if(x!==null){e.preventDefault();audioInit();if(!e.repeat)jump(x)}});
 
@@ -1180,10 +1214,115 @@ addEventListener('keydown',e=>{const k=e.key;
 let last=performance.now(),acc=0;
 function frame(now){const rdt=Math.min(.05,(now-last)/1000);last=now;
   if(slow>0)slow-=rdt;const dt=slow>0?rdt*.35:rdt;
-  if(st!=='pause'){acc+=dt;while(acc>=STEP){update(STEP);acc-=STEP}tick(rdt)}
-  hudUpdate();draw();requestAnimationFrame(frame)}
+  if(st==='zen')zenUpdate(rdt);else if(st!=='pause'){acc+=dt;while(acc>=STEP){update(STEP);acc-=STEP}tick(rdt)}
+  hudUpdate();if(st==='zen')zenDraw(now);else draw();requestAnimationFrame(frame)}
 $('ov').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nm')act('setname')});
 document.addEventListener('visibilitychange',()=>{last=performance.now();acc=0;if(!document.hidden)audioInit();if(document.hidden&&st==='play'){st='pause';music(false);show('pause')}});
+
+/* ===== Otti 2.0: Sakin Köşe, Otti'nin beyni, zorluk, rüzgar, yere çakılma ===== */
+const DIFS=[{ad:'Normal',m:1,c:'#43e0c4',d:'Rahat başla'},{ad:'Zor',m:1.5,c:'#ffb23f',d:'Altın ×1,5'},{ad:'Kâbus',m:2,c:'#ff4d5e',d:'Altın ×2 · 15. bölümden sonra'}];
+const ZEN_LINES=['Şu an hiçbir yere yetişmek zorunda değilsin.','Omuzlarını indir, çeneni gevşet.','Bir yudum su içmeye ne dersin?','Gözlerini 20 saniye uzaktaki bir noktaya dik.','Düşüncelerin fenerler gibi: gelsinler, gitsinler.','Bugün kendine iyi davrandın mı?','Nefes al… ve yavaşça bırak.','Her şey yolunda gitmese de sen yolundasın.','Dinlenmek de ilerlemektir.','Etrafındaki üç sesi fark etmeye çalış.','Yavaşla. Fenerler acele etmiyor.','Kendine, bir arkadaşına konuştuğun gibi konuş.','Ellerini birbirine sürt, sıcaklığı hisset.','Aklına gelen ilk güzel anıyı düşün.','Bir şeyi düzeltmek zorunda değilsin, sadece buradasın.','Gerin biraz, bedenin teşekkür edecek.'];
+const FEEL={en:{t:'Enerjik',ic:'⚡',say:'O zaman bugün sınırları zorlayalım! Zor modu denemeye ne dersin?'},iyi:{t:'İyiyim',ic:'🙂',say:'Süper! Seninle oynamak en sevdiğim şey.'},yor:{t:'Yorgun / stresli',ic:'🌧',say:'Anlıyorum. Önce Sakin Köşe\'de biraz nefes alalım mı? Oyun bekler.'}};
+let zen=null,sessT=0,breakTold=false,pdn=null,windV=0,windT=12,windW=0,assistOn=false;
+function difM(){return DIFS[save.dif||0].m}
+function pad(f,d,v){if(!ac||ac.state!=='running'||!save.set.mus)return;try{const n=ac.currentTime;vEnd=vEnd.filter(e=>e>n);if(vEnd.length>=16)return;vEnd.push(n+d);const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f,n);g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+d*.35);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(mg);o.onended=()=>{try{o.disconnect();g.disconnect()}catch(e){}};o.start(n);o.stop(n+d+.05)}catch(e){}}
+function bell(f,v){if(!save.set.snd)return;pad(f,1.6,v||.05);pad(f*2,1.1,(v||.05)*.3)}
+const ZSC=[0,2,4,7,9,12,14,16,19,21];
+/* --- Otti'nin beyni --- */
+function hourNow(){return new Date().getHours()}
+function brainMenu(){const n=nm(),h=hourNow();
+  if((h>=23||h<5)&&Math.random()<.6)return `Saat geç oldu ${n}. Bir tur oynayıp uyuyalım mı? Uykun rekordan önemli.`;
+  const f=save.feel&&save.feel.d===today()?save.feel.v:'';
+  if(f==='yor'&&Math.random()<.6)return `Yorgun olduğunu söylemiştin ${n}. Sakin Köşe hep açık, ben oradayım.`;
+  if(f==='en'&&Math.random()<.5)return `Enerjin yüksek ${n}! ${(save.dif||0)<1?'Zor modu açıp altını ikiye katlayalım mı?':'Bugün o rekoru kırıyoruz!'}`;
+  const m=save.memo;if(m&&m.d&&m.d!==today()&&Math.random()<.35)return `En son bölüm ${m.l}'i ${m.s} yıldızla bitirmiştin ${n}. Bugün daha da iyisi!`;
+  if(h>=5&&h<11&&Math.random()<.25)return `Günaydın ${n}! Sabah oyunu beyni uyandırır derler.`;
+  return null}
+function brainDead(){const n=esc(nm()),f=mode==='lvl'?(save.fails[lvl]||0):0;
+  if(sessT>1500&&!breakTold){breakTold=true;return {t:`${Math.round(sessT/60)} dakikadır birlikteyiz ${n}. Gözlerini 20 saniye uzağa dikip dinlendir, istersen Sakin Köşe'de nefes alalım.`,zen:1}}
+  if(f>=5)return {t:`Bu bölüm bizi biraz yordu ${n}. 2 dakika Sakin Köşe'de nefes alıp dönelim mi? Döndüğünde daha iyi oynarsın, söz.`,zen:1};
+  if(f>=3&&(save.dif||0)<2)return {t:`Pes etmek yok ${n}! Bu denemede sana yardım ediyorum: ${WD.sivi} biraz daha yavaş gelecek.`};
+  if(f===2)return {t:`İki kez denedik ${n}. Bir daha olmazsa sana gizli yardım edeceğim.`};
+  return null}
+/* --- yere çakılma --- */
+function slam(){if(st!=='play'||P.ground>0||P.slam||P.dead)return;P.slam=true;P.vy=1150;P.vx*=.2;P.flip=0;beep(300,.18,'sawtooth',.05,80);vib(20);
+  if(!save.tSlam){save.tSlam=1;persist()}}
+function shock(){P.slam=false;shake=calm?0:11;ring(P.x,P.y+P.r,'#fff1e4');ring(P.x,P.y+P.r,'#ffb23f');beep(70,.4,'sawtooth',.08,35);beep(140,.2,'square',.05,60);vib([30,20,60]);
+  for(let i=0;i<26;i++){const s=i%2?1:-1;parts.push({x:P.x+s*rnd(0,10),y:P.y+P.r,vx:s*rnd(80,260),vy:-rnd(20,140),l:rnd(.3,.6),m:.6,c:'rgba(225,205,185,.75)',s:rnd(2.5,5)})}
+  let n=0;for(const r of rocks)if(!r.dead&&r.type!=='gold'){const d=Math.hypot(r.x-P.x,r.y-P.y);if(d<r.r+95){if(r.r<28){r.dead=true;n++;burst(r.x,r.y,14,(r.c&&r.c[1])||'#c8a08a',220,60)}else{r.vy=-420;r.vx=(r.x<P.x?-1:1)*220}}}
+  for(const m of mons)if(!m.dead&&Math.hypot(m.x-P.x,m.y-P.y)<m.r+90){m.dead=true;n++;burst(m.x,m.y,30,'#ffb23f',280,60,1);save.stats.mon=(save.stats.mon||0)+1;mprog('mon',1)}
+  if(n){addPts(3*n,P.x,P.y-36,'Yer sarsıntısı! +'+3*n,'#ffb23f');addUlti(2*n)}save.stats.slam=(save.stats.slam||0)+1}
+/* --- rüzgar --- */
+function windOn(){return st==='play'&&((mode==='lvl'&&lvl>=30)||(mode==='end'&&maxH>300))}
+function windUpd(dt){if(!windOn()){windV*=Math.pow(.05,dt);return}
+  windT-=dt;if(windW>0){windW-=dt;if(windW<=0){windV=windDir*(40+L.q*2.2)*(1+.2*(save.dif||0));windT=rnd(3.5,5)}}
+  else if(windV!==0&&windT<=0){windV=0;windT=rnd(9,15)}
+  else if(windV===0&&windT<=0){windDir=Math.random()<.5?-1:1;windW=1.4;say(W/2,camY+VH*.42,windDir>0?'Rüzgar geliyor →':'← Rüzgar geliyor','#cfe8ff',24);beep(200,.9,'triangle',.02,500)}
+  if(windV){P.vx+=windV*2.2*dt;for(const r of rocks)r.vx+=windV*1.1*dt;
+    if(Math.random()<dt*30)parts.push({x:windV>0?-10:W+10,y:camY+rnd(0,VH),vx:windV*7,vy:rnd(-10,10),l:rnd(.5,1),m:1,c:'rgba(230,240,255,.35)',s:1,wl:1})}}
+let windDir=1;
+/* --- Sakin Köşe --- */
+const ZPAL=[['#1b1638','#5a3a78','#ff9a8b'],['#0d1d33','#1f4d6e','#7fd3c8'],['#2a1636','#a0507a','#ffc58a']];
+function zenStart(){audioInit();music(false);st='zen';zen={t:0,lan:[],ff:[],rip:[],sp:[],n:0,lt:0,say:'Hoş geldin. Burada kaybetmek yok, acele yok.',sayT:6,padT:0,br:null,bob:0};
+  for(let i=0;i<14;i++)zen.ff.push({x:rnd(0,W),y:rnd(0,VH*.75),a:rnd(0,6.28),ph:rnd(0,6)});
+  ov.className='show zen';zenUI()}
+function zenUI(){const b=zen&&zen.br;ov.innerHTML=`<div class="zbar"><button class="btn" data-a="main">← Çık</button><span id="zinfo"></span><button class="btn ${b?'gold':''}" data-a="breath">${b?'Nefesi bitir':'Nefes egzersizi'}</button></div>`}
+function zenExit(){const s=Math.round(zen?zen.t:0);save.stats.zen=(save.stats.zen||0)+s;let msg='Kafa resetlendi ✓';
+  if(s>=90&&save.zenDay!==today()){save.zenDay=today();save.coins+=15;msg+=' · +15 altın'}persist();zen=null;reset(Math.min(save.lvl,MAXL));st='menu';show('main');toast(msg+(s>=60?' ('+Math.round(s/60)+' dk)':''))}
+function zenTap(x,y){if(!zen)return;const z=zen;
+  for(const l of z.lan)if(!l.pop&&Math.hypot(l.x-x,l.y-y)<l.s+16){l.pop=1;z.n++;const n=ZSC[Math.floor(Math.random()*ZSC.length)];bell(392*Math.pow(2,n/12),.045);vib(8);
+    for(let i=0;i<22;i++){const a=rnd(0,6.28),v=rnd(20,110);z.sp.push({x:l.x,y:l.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-20,l:rnd(.8,1.6),m:1.6,h:l.h})}
+    if(z.n%10===0){z.say=[`${z.n} fener! Her biri bir düşünceydi, şimdi gökyüzünde.`,'Bırakmak iyi geliyor, değil mi?','Ne güzel bir ışık oldu.'][Math.floor(Math.random()*3)];z.sayT=5}return}
+  z.rip.push({x,y,r:4,l:1.4});const n=ZSC[Math.floor(y/VH*10)%ZSC.length];bell(261.6*Math.pow(2,n/12),.03);
+  for(let i=0;i<6;i++){const a=rnd(0,6.28);z.sp.push({x,y,vx:Math.cos(a)*40,vy:Math.sin(a)*40,l:1,m:1,h:50})}}
+function zenBreath(){if(!zen)return;if(zen.br){zen.br=null;zen.say='Tamam, istediğin zaman tekrar yaparız.';zen.sayT=4}else{zen.br={t:0,c:0};zen.say='Benimle nefes al. Daire büyürken al, küçülürken ver.';zen.sayT=5}zenUI()}
+function zenUpdate(dt){const z=zen;if(!z)return;z.t+=dt;z.bob+=dt;z.sayT-=dt;z.lt-=dt;z.padT-=dt;
+  if(z.lt<=0&&z.lan.length<14){z.lt=rnd(.9,1.8);z.lan.push({x:rnd(30,W-30),y:VH+30,vy:-rnd(14,28),s:rnd(9,15),ph:rnd(0,6),h:rnd(15,45)})}
+  for(const l of z.lan){l.y+=l.vy*dt;l.ph+=dt;l.x+=Math.sin(l.ph*.7)*8*dt;if(l.pop)l.pop+=dt*3}
+  z.lan=z.lan.filter(l=>l.y>-40&&(!l.pop||l.pop<1.6));
+  for(const f of z.ff){f.a+=rnd(-1,1)*dt*2;f.x=(f.x+Math.cos(f.a)*14*dt+W)%W;f.y=cl(f.y+Math.sin(f.a)*10*dt,20,VH*.8);f.ph+=dt}
+  for(const r of z.rip){r.r+=60*dt;r.l-=dt}z.rip=z.rip.filter(r=>r.l>0);
+  for(const p of z.sp){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=10*dt;p.vx*=.98;p.l-=dt}z.sp=z.sp.filter(p=>p.l>0);
+  if(z.padT<=0){z.padT=5;const roots=[130.8,146.8,110,123.5],r=roots[Math.floor(z.t/20)%4];[1,1.5,2.52].forEach(m=>pad(r*m,7,.018))}
+  if(z.br){const b=z.br,T=14;b.t+=dt;const ph=b.t%T,prev=(b.t-dt)%T;
+    if(ph<prev){b.c++;if(b.c>=5){z.br=null;save.stats.breath=(save.stats.breath||0)+1;persist();z.say='Harika. Omuzların biraz indi mi? Kendinle gurur duy.';z.sayT=7;bell(523,.05);setTimeout(()=>bell(784,.04),400);zenUI();return}}
+    if((prev<4&&ph>=4)||(prev<8&&ph>=8)||ph<prev){vib(15);bell(ph<4||ph<prev?196:ph<8?247:165,.035)}}
+  else if(z.sayT<-8){z.say=ZEN_LINES[Math.floor(Math.random()*ZEN_LINES.length)];z.sayT=7}
+  const e=$('zinfo');if(e){const s=Math.floor(z.t);e.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')+' · '+z.n+' fener'}}
+function zenDraw(now){const z=zen;if(!z)return;ctx.setTransform(S,0,0,S,0,0);
+  const k=(z.t/40)%ZPAL.length,i0=Math.floor(k),f=k-i0,A=ZPAL[i0],B=ZPAL[(i0+1)%ZPAL.length],c=j=>mix(A[j],B[j],f*f*(3-2*f));
+  let g=ctx.createLinearGradient(0,0,0,VH);g.addColorStop(0,c(0));g.addColorStop(.6,c(1));g.addColorStop(1,c(2));ctx.fillStyle=g;ctx.fillRect(0,0,W,VH);
+  for(let i=0;i<60;i++){ctx.globalAlpha=(.2+.5*Math.abs(Math.sin(now*.0008+i*1.7)))*(1-hash(i*2.1)*.5);ctx.fillStyle='#fff';circ(ctx,hash(i*3.1)*W,hash(i*5.3)*VH*.55,hash(i)*1.3+.3);ctx.fill()}ctx.globalAlpha=1;
+  const mx=W*.78,my=VH*.16;g=ctx.createRadialGradient(mx,my,10,mx,my,90);g.addColorStop(0,'rgba(255,245,220,.5)');g.addColorStop(1,'rgba(255,245,220,0)');ctx.fillStyle=g;ctx.fillRect(mx-90,my-90,180,180);ctx.fillStyle='#fff6e0';circ(ctx,mx,my,20);ctx.fill();
+  [[.62,40,'rgba(20,14,40,.45)',.00004],[.7,28,'rgba(14,10,30,.6)',.00007]].forEach(([yb,h,col,sp],li)=>{ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(0,VH);for(let x=0;x<=W;x+=8){ctx.lineTo(x,VH*yb-h*(.5+.5*Math.sin(x*.012+li*2+now*sp))-h*.4*Math.sin(x*.031+li))}ctx.lineTo(W,VH);ctx.fill()});
+  const wy=VH*.8;g=ctx.createLinearGradient(0,wy,0,VH);g.addColorStop(0,'rgba(40,60,110,.55)');g.addColorStop(1,'rgba(10,15,35,.9)');ctx.fillStyle=g;ctx.fillRect(0,wy,W,VH-wy);
+  ctx.strokeStyle='rgba(255,240,210,.25)';ctx.lineWidth=1.2;for(let i=0;i<9;i++){const y=wy+8+i*9,w=30+hash(i)*50,x=mx+Math.sin(now*.001+i)*14-w/2;ctx.globalAlpha=.6-i*.06;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+w,y);ctx.stroke()}ctx.globalAlpha=1;
+  ctx.save();ctx.globalCompositeOperation='lighter';
+  for(const fl of z.ff){const a=.4+.4*Math.sin(fl.ph*2.3);g=ctx.createRadialGradient(fl.x,fl.y,0,fl.x,fl.y,9);g.addColorStop(0,`rgba(220,255,150,${a})`);g.addColorStop(1,'rgba(220,255,150,0)');ctx.fillStyle=g;circ(ctx,fl.x,fl.y,9);ctx.fill()}
+  for(const l of z.lan){const al=l.pop?Math.max(0,1-l.pop/1.6):1,s=l.s*(l.pop?1+l.pop*.6:1);g=ctx.createRadialGradient(l.x,l.y,0,l.x,l.y,s*3.2);g.addColorStop(0,`hsla(${l.h},100%,70%,${.45*al})`);g.addColorStop(1,`hsla(${l.h},100%,60%,0)`);ctx.fillStyle=g;circ(ctx,l.x,l.y,s*3.2);ctx.fill();
+    if(l.y>wy-20){ctx.globalAlpha=.25*al;ctx.fillStyle=`hsl(${l.h},100%,65%)`;ctx.fillRect(l.x-2,wy+(wy-l.y)*.3,4,10);ctx.globalAlpha=1}}
+  for(const p of z.sp){ctx.globalAlpha=p.l/p.m;ctx.fillStyle=`hsl(${p.h},100%,75%)`;circ(ctx,p.x,p.y,1.8);ctx.fill()}ctx.globalAlpha=1;
+  for(const r of z.rip){ctx.globalAlpha=r.l/1.4*.6;ctx.strokeStyle='#fff6e0';ctx.lineWidth=1.5;circ(ctx,r.x,r.y,r.r);ctx.stroke()}ctx.globalAlpha=1;ctx.restore();
+  for(const l of z.lan){if(l.pop)continue;ctx.save();ctx.translate(l.x,l.y);ctx.rotate(Math.sin(l.ph)*.08);const s=l.s;
+    g=ctx.createLinearGradient(0,-s,0,s);g.addColorStop(0,`hsl(${l.h},90%,72%)`);g.addColorStop(1,`hsl(${l.h-10},95%,52%)`);ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-s*.75,-s);ctx.lineTo(s*.75,-s);ctx.quadraticCurveTo(s*1.05,0,s*.6,s);ctx.lineTo(-s*.6,s);ctx.quadraticCurveTo(-s*1.05,0,-s*.75,-s);ctx.fill();
+    ctx.fillStyle='rgba(255,250,220,.85)';ctx.beginPath();ctx.ellipse(0,s*.35,s*.28,s*.4,0,0,6.28);ctx.fill();ctx.fillStyle='rgba(60,30,20,.5)';ctx.fillRect(-s*.6,s*.9,s*1.2,s*.18);ctx.restore()}
+  const ox=W/2,oy=VH*.6+Math.sin(z.bob*1.1)*6;let br=0,ph=-1;
+  if(z.br){ph=z.br.t%14;br=ph<4?ph/4:ph<8?1:1-(ph-8)/6;br=br*br*(3-2*br);
+    const R=55+br*85;g=ctx.createRadialGradient(ox,oy,R*.6,ox,oy,R);g.addColorStop(0,'rgba(127,211,200,0)');g.addColorStop(1,'rgba(127,211,200,.28)');ctx.fillStyle=g;circ(ctx,ox,oy,R);ctx.fill();ctx.strokeStyle='rgba(220,255,250,.7)';ctx.lineWidth=2;circ(ctx,ox,oy,R);ctx.stroke();
+    ctx.fillStyle='#fff6e0';ctx.textAlign='center';ctx.font='30px "Lilita One",sans-serif';ctx.fillText(ph<4?'Nefes al…':ph<8?'Tut…':'Yavaşça ver…',W/2,VH*.3);
+    ctx.font='15px Rubik,sans-serif';ctx.fillStyle='rgba(255,246,224,.75)';ctx.fillText(Math.ceil(ph<4?4-ph:ph<8?8-ph:14-ph)+' · '+(z.br.c+1)+'/5',W/2,VH*.3+26)}
+  ctx.fillStyle='rgba(255,255,255,.85)';[[-30,8,20],[0,2,26],[30,8,20],[-14,14,18],[16,14,18]].forEach(([dx,dy,r])=>{circ(ctx,ox+dx,oy+30+dy,r);ctx.fill()});
+  ctx.fillStyle='rgba(180,190,230,.35)';ctx.beginPath();ctx.ellipse(ox,oy+44,52,8,0,0,6.28);ctx.fill();
+  const r=26*(1+.1*br);drawSoldier(ctx,ox,oy,r,ch(),0,0,-.05*br,z.br?ph>=4&&ph<8:Math.sin(now*.0007)>.97,z.br?'joy':'happy',{st:1});
+  if(z.sayT>0&&z.say){ctx.globalAlpha=Math.min(1,z.sayT);ctx.font='16px Rubik,sans-serif';ctx.textAlign='center';const words=z.say.split(' '),lines=[];let cur='';for(const w of words){if(ctx.measureText(cur+' '+w).width>W-90&&cur){lines.push(cur);cur=w}else cur=cur?cur+' '+w:w}lines.push(cur);
+    const bh=lines.length*21+16,by=oy-r-30-bh;ctx.fillStyle='rgba(255,250,240,.92)';ctx.beginPath();ctx.roundRect(36,by,W-72,bh,14);ctx.fill();ctx.beginPath();ctx.moveTo(ox-8,by+bh);ctx.lineTo(ox,by+bh+10);ctx.lineTo(ox+8,by+bh);ctx.fill();
+    ctx.fillStyle='#2a1b3a';lines.forEach((ln,i)=>ctx.fillText(ln,W/2,by+24+i*21));ctx.globalAlpha=1}
+  if(z.t<8&&!z.br){ctx.globalAlpha=Math.min(1,(8-z.t)/2)*.8;ctx.fillStyle='#fff6e0';ctx.font='15px Rubik,sans-serif';ctx.textAlign='center';ctx.fillText('Fenerlere dokun, düşüncelerini serbest bırak',W/2,VH*.9);ctx.globalAlpha=1}
+  ctx.setTransform(1,0,0,1,0,0)}
+let deadZen=false;
+function lookAt(){let best=null,bd=170;const chk=(x,y)=>{const d=Math.hypot(x-P.x,y-P.y);if(d<bd){bd=d;best=[x,y]}};
+  for(const r of rocks)if(r.vy>150&&r.y<P.y)chk(r.x,r.y);for(const f of fires)chk(f.x,f.y);for(const m of mons)chk(m.x,m.y);if(boss)chk(boss.x,boss.y);
+  if(!best)return null;const dx=best[0]-P.x,dy=best[1]-P.y,d=Math.hypot(dx,dy)||1;return[dx/d*2.2,cl(dy/d*2.2,-2,2.5)]}
 
 function boot(d){if(d&&d.save)save=merge(d.save);if(!save.scv){save.best=Math.floor(save.best/10);save.tops.forEach(t=>t.s=Math.floor(t.s/10));save.scv=1;persist()}ensureMis();reset(Math.min(save.lvl,MAXL));st='menu';show('main');requestAnimationFrame(frame)}
 window.claude?.hot?.snapshot?.(()=>({save}));
