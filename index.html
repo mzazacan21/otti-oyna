@@ -158,7 +158,15 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 .difs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}.difs .btn{font-size:15px;min-height:40px;padding:6px 14px}.difs .btn.on{background:#fff1e4;box-shadow:0 4px 0 #1a0f11}.difs .btn:disabled{opacity:.4}
 .btn.onlb{background:linear-gradient(#3fd08a,#16955a);box-shadow:0 4px 0 #0b4f2f}
 .ocode{display:flex;align-items:center;gap:10px;background:#ffffff12;border-radius:14px;padding:8px 12px;font-size:14px}.ocode b{font:22px 'Lilita One',sans-serif;color:var(--gold);letter-spacing:1px}.ocode .btn{font-size:14px;min-height:38px;padding:6px 12px}
-.frow{display:flex;gap:8px;width:100%;max-width:340px}.frow input{flex:1;min-width:0;text-transform:uppercase}
+.frow{display:flex;gap:8px;width:100%;max-width:340px}.frow input{flex:1;min-width:0}#fc,#rc{text-transform:uppercase}
+#invb{position:absolute;left:8px;right:8px;top:max(8px,env(safe-area-inset-top));z-index:60;display:none;align-items:center;gap:8px;background:#1d2a1fee;border:2px solid #43e07a;border-radius:16px;padding:8px 10px;font-size:14px;box-shadow:0 8px 24px #0008}#invb.on{display:flex}#invb span{flex:1}#invb .btn{font-size:15px;min-height:40px;padding:6px 12px;animation:none}
+.rroom{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;max-width:420px}
+.rpls{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%}.rp{background:#ffffff10;border-radius:12px;padding:6px 4px;display:flex;flex-direction:column;align-items:center;font-size:12px;border:2px solid transparent}.rp.ok{border-color:#43e07a}.rp b{font-size:13px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rp span{opacity:.7}.rp .btn{font-size:11px;min-height:28px;padding:2px 8px;margin-top:4px}.rp.empty{opacity:.45;justify-content:center;min-height:120px}
+.rcfg{display:flex;align-items:center;gap:10px}.rcfg .btn{min-height:38px;padding:4px 14px}
+.chat{width:100%;background:#0006;border-radius:14px;padding:8px;display:flex;flex-direction:column;gap:6px}.chl{height:150px;overflow-y:auto;text-align:left;font-size:14px;display:flex;flex-direction:column;gap:3px}.chl p{margin:0;max-width:none;overflow-wrap:anywhere}.chat .frow{max-width:none}
+.qch{display:flex;gap:5px;flex-wrap:wrap;justify-content:center}.qch .btn{font-size:13px;min-height:32px;padding:3px 10px;box-shadow:none}
+.rcd{font:90px 'Lilita One',sans-serif;color:var(--gold);text-shadow:0 6px 0 #0008}
+.fb{display:flex;flex-direction:column;gap:4px}
 #ov.menu{background:linear-gradient(#0a0506aa,#0a050655 40%,#0a0506cc)}
 h1,h2,h3{font-family:'Lilita One',Impact,sans-serif;font-weight:400;line-height:1.05;margin:0}
 h1{font-size:clamp(44px,12vw,56px);color:var(--gold);text-shadow:0 4px 0 #7a1d08,0 0 30px #ff5a1f66}
@@ -448,7 +456,7 @@ function nextToast(){const s=tq.shift();const e=$('toast');if(!s){tbusy=false;re
 /* state */
 let ulti=0,ultiT=0,ultiRdy=false,bannerS=null,hist=[],boss=null,bossDone=false,st='menu',mode='lvl',lvl=1,wi=0,WD=WORLDS[0],L,P,rocks,ledges,gems,parts,texts,rings,warns,trail,lava,camY,t,spawnT,gemT,maxH,pts,runCoins,shake,flash,flashC,slow,combo,comboT,maxMult,mile,lastM,hearts,maxHearts,inv,shieldT,freezeT,magT,usedCont,hits,ledgeTop,finishY,banner,bannerT,why,fever=0,recAl=false,nearAl=false,menuTaps=0,fires=[],mons=[],monT=5,bub=null,bubCd=0,idleT=0,rndT=0,thudT=0,winStars=0,winCoins=0,newBest=false,jumps=0,healM=0,xpGain=0,rankUp=false;
 
-function params(n){const k=1-.15*save.upg.lav,tt=(Math.min(n,MAXL)-1)/(MAXL-1),q=(1.3+38*Math.pow(tt,.8))*(1+.32*(duel?0:(save.dif||0)));return{q,target:Math.round(22+n*1.5),spawn:Math.max(.85-.1*(duel?0:(save.dif||0)),2.3-q*.045),big:Math.min(.25,.02+q*.007),lv0:(4+q*.45)*k,la:(.08+q*.008)*k,cap:(14+q*.5)*k,maxR:Math.min(32,20+q*.4),bomb:n>=4?Math.min(.14,.03+q*.003):0,gold:.07,fire:n>=2?Math.min(.22,.06+q*.005):0,monMax:2+(n>=25)+(n>=60)+(n>=85)+(duel?0:(save.dif||0))}}
+function params(n){const k=1-.15*save.upg.lav,tt=(Math.min(n,MAXL)-1)/(MAXL-1),q=(1.3+38*Math.pow(tt,.8))*(1+.32*(duel||race?0:(save.dif||0)));return{q,target:Math.round(22+n*1.5),spawn:Math.max(.85-.1*(duel||race?0:(save.dif||0)),2.3-q*.045),big:Math.min(.25,.02+q*.007),lv0:(4+q*.45)*k,la:(.08+q*.008)*k,cap:(14+q*.5)*k,maxR:Math.min(32,20+q*.4),bomb:n>=4?Math.min(.14,.03+q*.003):0,gold:.07,fire:n>=2?Math.min(.22,.06+q*.005):0,monMax:2+(n>=25)+(n>=60)+(n>=85)+(duel||race?0:(save.dif||0))}}
 function addRock(x,y,r,vy,type){const m=r*r/225,pal=WD.rocks||PAL[WD.obj]||PAL.rock,c=type==='gold'?['#e8a817','#ffe07a','#9a6a00']:type==='bomb'?['#3a2a2a','#5a4040','#1e1414']:pal[Math.floor(Math.random()*pal.length)];
   rocks.push({x,y,vx:rnd(-30,30),vy:vy||0,r,m,im:1/m,ang:rnd(0,6.28),c,type:type||'n',k:WD.obj,sub:Math.floor(Math.random()*3),fuse:-1,touch:false,used:false,dead:false,sp:[0,1,2].map(()=>({a:rnd(0,6.28),d:rnd(.2,.6),s:rnd(.12,.25)})),nm:false,inL:false})}
 function genLedges(){
@@ -461,9 +469,9 @@ let sz=0,ltT=6;
 function setWorld(i,z){wi=i;sz=z||0;const b=WORLDS[i],Z=SEZ[sz];if(!sz){WD=b;return}
   WD=Object.assign({},b,{bg:b.bg.map((c,j)=>mix(c,Z.bg[j],Z.f)),wall:b.wall.map(c=>mix(c,Z.bg[0],Z.f*.55)),rim:b.rim.map(c=>Z.rim?mix(c,Z.rim,.55):mix(c,Z.bg[1],Z.f*.35)),dark:cl(b.dark+(Z.dk||0),.05,.6),sz:Z})}
 function reset(n,md){
-  mode=md||'lvl';lvl=n;L=params(n);sr=duel?mulb(duel.seed):Math.random;rec=[];recT=0;assistOn=!duel&&mode==='lvl'&&(save.fails[n]||0)>=3&&(save.dif||0)<2;if(assistOn){L.lv0*=.82;L.la*=.82;L.cap*=.88;L.spawn*=1.15}windV=0;windT=12;windW=0;setWorld(mode==='end'?0:wOf(n),mode==='end'?0:sOf(n));const c=ch();
+  mode=md||'lvl';lvl=n;L=params(n);sr=duel?mulb(duel.seed):race?mulb(race.seed):Math.random;rec=[];recT=0;assistOn=!duel&&!race&&mode==='lvl'&&(save.fails[n]||0)>=3&&(save.dif||0)<2;if(assistOn){L.lv0*=.82;L.la*=.82;L.cap*=.88;L.spawn*=1.15}windV=0;windT=12;windW=0;setWorld(mode==='end'?0:wOf(n),mode==='end'?0:sOf(n));const c=ch();
   P={x:W/2,y:-15,vx:0,vy:0,r:15,m:1.1,im:1/1.1,ground:0,air:c.air,sq:0,dead:false,c,blink:0,jet:0,mood:'happy',moodT:0};boss=null;bossDone=false;ulti=0;ultiT=0;ultiRdy=false;bannerS=null;hist=[];P.flip=0;P.flipN=1;P.flipD=1;P.slam=false;P.ph=0;P.pvy=0;mons=[];monT=5;
-  maxHearts=100+25*(c.can-3+save.upg.can);if(save.dif===2&&!duel)maxHearts=Math.round(maxHearts*.75);hearts=maxHearts;fever=0;recAl=false;nearAl=false;fires=[];bub=null;bubCd=0;idleT=0;rndT=0;
+  maxHearts=100+25*(c.can-3+save.upg.can);if(save.dif===2&&!duel&&!race)maxHearts=Math.round(maxHearts*.75);hearts=maxHearts;fever=0;recAl=false;nearAl=false;fires=[];bub=null;bubCd=0;idleT=0;rndT=0;
   rocks=[];ledges=[];gems=[];parts=[];texts=[];rings=[];warns=[];trail=[];
   lava=260;t=0;spawnT=1.4;gemT=1.5;maxH=0;pts=0;runCoins=0;shake=0;flash=0;flashC='#ff2a2a';slow=0;combo=0;comboT=0;maxMult=1;mile=0;lastM=0;healM=0;
   inv=0;shieldT=c.id==='komutan'?5:0;freezeT=0;magT=0;usedCont=false;hits=0;jumps=0;
@@ -517,7 +525,7 @@ function logRun(won){const m=Math.floor(maxH);if(mode==='lvl'&&m>(save.hb[lvl]||
 function grantXp(extra){xpGain=score()+(extra||0);const r0=rankOf(save.xp);save.xp+=xpGain;const r1=rankOf(save.xp);rankUp=r1>r0;
   if(rankUp){const c=r1*25;save.coins+=c;setTimeout(()=>{toast('Rütbe atladın: '+RANKS[r1]+'! +'+c+' altın');confetti(60)},1200)}}
 function die(kind){
-  P.dead=true;st='dead';why=kind;if(mode==='lvl'&&!duel)save.fails[lvl]=(save.fails[lvl]||0)+1;shake=calm?0:16;music(false);
+  P.dead=true;st='dead';why=kind;if(mode==='lvl'&&!duel&&!race)save.fails[lvl]=(save.fails[lvl]||0)+1;shake=calm?0:16;music(false);
   burst(P.x,P.y,44,P.c.renk[0],380,120);beep(220,.5,'sawtooth',.08,55);vib(200);
   newBest=score()>save.best;if(newBest)save.best=score();logRun(false);onlineRunEnd(false);
   if(mode==='end'){const m=Math.floor(maxH);if(m>save.endBest)save.endBest=m;save.tops.push({s:score(),m,d:today()});save.tops.sort((a,b)=>b.s-a.s);save.tops=save.tops.slice(0,5)}
@@ -555,7 +563,7 @@ function explode(b){
 /* powers */
 function usePow(k){
   if(st!=='play')return;
-  if(duel&&k!=='ulti'){toast('Düelloda güç kullanılamaz, adil olsun!');return}
+  if((duel||race)&&k!=='ulti'){toast('Yarışta güç kullanılamaz, adil olsun!');return}
   if(k==='ulti'){if(ultiT>0)return;if(ulti<100){say(W/2,camY+VH*.3,'Ulti barı dolmadı','#fff1e4',18);return}return activateUlti()}
   if(save.pow[k]<=0){toast('Mağazadan ya da çarktan alabilirsin');return}
   save.pow[k]--;persist();mprog('pow',1);
@@ -618,7 +626,7 @@ function update(dt){
       for(const m of mons)if(!m.dead&&Math.hypot(m.x-P.x,m.y-P.y)<m.r+P.r+6){m.dead=true;burst(m.x,m.y,36,'#ffb23f',300,60,1);ring(m.x,m.y,'#ff4d8d');addPts(10,m.x,m.y-24,'Ezdin! +10','#ff4d8d');save.stats.mon=(save.stats.mon||0)+1;mprog('mon',1)}
       for(const f of fires)if(!f.dead&&Math.hypot(f.x-P.x,f.y-P.y)<f.r+P.r+6){f.dead=true;burst(f.x,f.y,20,'#ffb23f',220,0,1)}}
     hist.push(P.x,P.y);if(hist.length>16)hist.splice(0,2);
-    P.ph+=P.ground>0?Math.abs(P.vx)*dt*.09:dt*12;sessT+=dt;windUpd(dt);if((recT+=dt)>=.1){recT-=.1;if(rec.length<3000)rec.push(Math.round(P.x),Math.round(P.y))}if(P.slam&&Math.random()<dt*60)parts.push({x:P.x+rnd(-8,8),y:P.y-P.r,vx:0,vy:-60,l:.25,m:.25,c:'rgba(255,240,220,.6)',s:rnd(2,4)});
+    P.ph+=P.ground>0?Math.abs(P.vx)*dt*.09:dt*12;sessT+=dt;windUpd(dt);if((recT+=dt)>=.1){recT-=.1;if(rec.length<3000)rec.push(Math.round(P.x),Math.round(P.y))}raceSend(dt);if(P.slam&&Math.random()<dt*60)parts.push({x:P.x+rnd(-8,8),y:P.y-P.r,vx:0,vy:-60,l:.25,m:.25,c:'rgba(255,240,220,.6)',s:rnd(2,4)});
     P.moodT-=dt;if(P.moodT<=0){P.mood=lava-P.y<140?'scared':(mons.some(m=>Math.hypot(m.x-P.x,m.y-P.y)<120)||(boss&&Math.hypot(boss.x-P.x,boss.y-P.y)<190))?'angry':(fever>0||(comboT>0&&combo>=4))?'joy':'happy'}
     t+=dt;spawnT-=dt;banner-=dt;if(WD.sz&&WD.sz.lt){ltT-=dt;if(ltT<=0){ltT=rnd(5,11);flash=.35;flashC=WD.sz.lt;shake=Math.max(shake,3);beep(55,.7,'sawtooth',.05,30);beep(80,.5,'triangle',.05,40)}}
 inv=Math.max(0,inv-dt);shieldT=Math.max(0,shieldT-dt);freezeT=Math.max(0,freezeT-dt);magT=Math.max(0,magT-dt);
@@ -997,7 +1005,7 @@ function draw(){
     ctx.save();ctx.translate(b.x,b.y);ctx.scale(2.1,2.1);if(b.inv>0&&Math.sin(now*.05)>0)ctx.globalAlpha=.45;drawMon({k:b.k,x:0,y:0,r:17,ph:b.ph,vx:1,by:0},now);ctx.restore();
     const w=84;ctx.fillStyle='#000a';ctx.beginPath();ctx.roundRect(b.x-w/2-2,b.y-62,w+4,11,6);ctx.fill();ctx.fillStyle='#ff3d4f';ctx.beginPath();ctx.roundRect(b.x-w/2,b.y-60,Math.max(4,w*b.hp/b.max),7,4);ctx.fill();
     const cy=b.y-46;ctx.fillStyle='#ffc531';ctx.beginPath();ctx.moveTo(b.x-14,cy);ctx.lineTo(b.x-15,cy-12);ctx.lineTo(b.x-7,cy-5);ctx.lineTo(b.x,cy-15);ctx.lineTo(b.x+7,cy-5);ctx.lineTo(b.x+15,cy-12);ctx.lineTo(b.x+14,cy);ctx.fill()}
-  drawGhost(now);
+  drawGhost(now);drawRace(now);
   if(st!=='menu'&&!P.dead){
     {ctx.save();ctx.globalCompositeOperation='lighter';const bg=ctx.createRadialGradient(P.x,P.y,0,P.x,P.y,48);bg.addColorStop(0,`rgba(${WD.glow},.32)`);bg.addColorStop(1,`rgba(${WD.glow},0)`);ctx.fillStyle=bg;circ(ctx,P.x,P.y,48);ctx.fill();ctx.restore()}
     const U=ULT[P.c.id]||ULT.er,big=ultiT>0?1.22:1;
@@ -1057,6 +1065,12 @@ function show(name,arg){
   if(duel&&(name==='dead'||name==='win')){duelEnd();name='duelEnd'}
   let h='';ov.className='show';
   if(name==='online'){ov.className='show menu';h=`<h2>${IC.dunya} Online</h2>${wallet()}<div id="onl" style="width:100%;max-width:420px;display:flex;flex-direction:column;gap:10px;align-items:center"></div>${back}`}
+  if(race&&(name==='dead'||name==='win')){raceEnd(name==='win');name='raceEnd'}
+  if(name==='room'){ov.className='show menu';h=`<div id="rroom" class="rroom"><h2>Özel oda</h2><div class="ocode">Oda kodu<b>${roomCode}</b><button class="btn" data-a="rcopy">Paylaş</button></div><div id="rcd" class="rcd" style="display:none">3</div><div id="rpl" class="rpls"></div><div id="rcfg" class="rcfg"></div>
+    <div class="chat"><div id="chl" class="chl"></div><div class="frow"><input id="chi" maxlength="80" placeholder="Mesaj yaz…" autocomplete="off" aria-label="Mesaj"><button class="btn gold" data-a="chsend">Gönder</button></div><div class="qch">${['👋 Selam','😂','🔥','GG','Hadi başla!','😎'].map(q=>`<button class="btn" data-a="chq" data-v="${q}">${q}</button>`).join('')}</div></div>
+    <div class="row"><button class="btn" id="rready" data-a="rready">Hazırım</button><button class="btn go" id="rstart" data-a="rstart" style="display:none;animation:none">Başlat!</button></div>
+    <div class="row"><button class="btn onlb" data-a="rinvgo">Arkadaş davet et</button><button class="btn" data-a="rleave">Ayrıl</button></div></div>`}
+  if(name==='raceEnd'){ov.className='show';h=`<h2>${race&&race.won?'Bitirdin!':'Yarış bitti'}</h2><div class="big">${score()}</div><div id="rend" style="width:100%;max-width:420px"></div><div class="row"><button class="btn go" data-a="rlobby" style="animation:none">Lobiye dön</button><button class="btn" data-a="rleave">Ayrıl</button></div>`}
   if(name==='duelEnd'){const d=duel,r=d.res;
     h=`<h2${r==='lose'?' class="bad"':''}>${r==='win'?'Kazandın!':r==='lose'?'Kaybettin':r==='draw'?'Berabere':'Düello'}</h2><div class="big">${d.sc}</div>
     ${d.role==='b'&&(r==='win'||r==='lose'||r==='draw')?`<p>${esc(d.opp.name)}: ${d.oppS} puan</p><p style="color:var(--gold);font-weight:700">${r==='win'?'+60 altın · +1 kupa':'+10 altın'}</p>`:''}
@@ -1142,6 +1156,7 @@ function show(name,arg){
     <div class="row">${lvl<MAXL?'<button class="btn go" data-a="next">Sonraki bölüm</button>':''}<button class="btn" data-a="quit">Ana menü</button></div><button class="btn" data-a="share">Skorunu paylaş</button>`}
   ov.innerHTML=h;
   if(name==='main'||name==='dead'||name==='win')setTimeout(achCheck,600);
+  if(name==='room')renderRoom();if(name==='raceEnd')renderRaceEnd();
   if(name==='online'){renderOnl();if(save.onl&&onl.st!=='ok')onlineInit();else if(onl.st==='ok')refreshDuels(true)}
   if(name==='levels'){const c=ov.querySelector('.lvb.cur');if(c)c.scrollIntoView({block:'center'})}
   if(name==='win'){countUp('wsc',score(),900);countUp('wco',winCoins*(winX2?2:1),1100,true)}
@@ -1183,6 +1198,9 @@ function act(a,v,el){
   if(a==='zen'){xpGain=0;winX2=false;bank();duel=null;return zenStart()}
   if(a==='online'){if(duel||st==='dead'||st==='win'||st==='pause'){duel=null;xpGain=0;winX2=false;bank();music(false);reset(Math.min(save.lvl,MAXL));st='menu'}return show('online')}
   if(['onlOn','onlRetry','onlDel','otab','cpcode','addfr','chal','dplay'].includes(a)){onlAct(a,v);return}
+  if(a==='rback')return show('room');
+  if(a==='rinvgo'){onl.tab='fr';onl.fr=null;return show('online')}
+  if(['rcreate','rjoin','rleave','rready','rlvl','rstart','rkick','rmute','chsend','chq','rcopy','rinv','rinvnew','rlobby'].includes(a)){roomAct(a,v);return}
   if(a==='feel'){save.feel={d:today(),v:v==='skip'?'':v};persist();return v==='skip'?show('main'):show('feelR',v)}
   if(a==='dif'){const d=+v;if(d===2&&save.lvl<15){toast('Kâbus 15. bölümden sonra açılır');return}save.dif=d;persist();toast(DIFS[d].ad+' mod · '+DIFS[d].d);return show('main')}
   if(a!=='reset')resetArm=false;
@@ -1209,6 +1227,7 @@ function act(a,v,el){
   if(a==='test'){save.coins+=+v;persist();celebrate();return show('shop')}
   if(a==='resume'){st='play';hideOv();last=performance.now();music(true);return}
   if(a==='restart'&&duel)a='quit';
+  if((a==='restart'||a==='quit')&&race&&!race.done){raceEnd(false);bank();music(false);reset(Math.min(save.lvl,MAXL));st='menu';return show('raceEnd')}
   if(a==='restart'){xpGain=0;winX2=false;maybeInter();return startLevel(mode==='end'?1:lvl,mode)}
   if(a==='next'){xpGain=0;winX2=false;maybeInter();return startLevel(Math.min(MAXL,lvl+1))}
   if(a==='cont')return rewardAd('cont');
@@ -1256,7 +1275,7 @@ function frame(now){const rdt=Math.min(.05,(now-last)/1000);last=now;
   if(slow>0)slow-=rdt;const dt=slow>0?rdt*.35:rdt;
   if(st==='zen')zenUpdate(rdt);else if(st!=='pause'){acc+=dt;while(acc>=STEP){update(STEP);acc-=STEP}tick(rdt)}
   hudUpdate();if(st==='zen')zenDraw(now);else draw();post(now);perfWatch(rdt);requestAnimationFrame(frame)}
-$('ov').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nm')act('setname')});
+$('ov').addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='nm')act('setname');if(e.target.id==='chi')act('chsend');if(e.target.id==='rc')act('rjoin')});
 document.addEventListener('visibilitychange',()=>{last=performance.now();acc=0;if(!document.hidden)audioInit();if(document.hidden&&st==='play'){st='pause';music(false);show('pause')}});
 
 /* ===== Otti 2.0: Sakin Köşe, Otti'nin beyni, zorluk, rüzgar, yere çakılma ===== */
@@ -1370,7 +1389,7 @@ function lookAt(){let best=null,bd=170;const chk=(x,y)=>{const d=Math.hypot(x-P.
 /* ===== Online: Firebase (REST), arkadaşlar, düello, haftalık lig ===== */
 const FB={k:'AIzaSyBwVWrS8755jB5dCZcYUryNgTeQVb1ExkI',p:'otti-a868a'};
 const FSB=`https://firestore.googleapis.com/v1/projects/${FB.p}/databases/(default)/documents`;
-let fbTok=null,fbExp=0,onl={st:'off',tab:'du',lig:null,fr:null,inc:[],out:[],err:''},duel=null,rec=[],recT=0,sr=Math.random;
+let fbTok=null,fbExp=0,onl={st:'off',tab:'oda',lig:null,fr:null,inc:[],out:[],err:''},duel=null,rec=[],recT=0,sr=Math.random;
 const srnd=(a,b)=>a+sr()*(b-a);
 function mulb(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 async function jf(url,opt,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||9000);try{const r=await fetch(url,{...opt,signal:c.signal});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error((j.error&&(j.error.message||j.error.status))||('HTTP '+r.status));return j}finally{clearTimeout(t)}}
@@ -1394,7 +1413,7 @@ async function onlineInit(){if(!save.onl)return;if(onl.st==='ok'||onl.st==='busy
   try{await fbAuth();
     if(!save.fb.code){const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';for(let i=0;i<6&&!save.fb.code;i++){let c='OTTI-';for(let j=0;j<4;j++)c+=A[Math.floor(Math.random()*A.length)];
       try{await fs('codes','POST',{fields:ff({uid:myUid()})},'?documentId='+c);save.fb.code=c;persist()}catch(e){if(!/exist/i.test(e.message))throw e}}}
-    await fsSet('players/'+myUid(),profile());onl.st='ok';refreshDuels(true)}
+    await fsSet('players/'+myUid(),profile());onl.st='ok';refreshDuels(true);netStart()}
   catch(e){onl.st='err';onl.err=e.message||'bağlantı yok'}
   if(ov.querySelector('#onl'))renderOnl()}
 async function refreshDuels(silent){if(onl.st!=='ok')return;try{const u=myUid(),wk=Date.now()-7*864e5;
@@ -1407,7 +1426,7 @@ async function refreshDuels(silent){if(onl.st!=='ok')return;try{const u=myUid(),
 async function loadLig(){try{onl.lig=await fsQuery('lig/'+weekKey(),{from:[{collectionId:'s'}],orderBy:[{field:{fieldPath:'s'},direction:'DESCENDING'}],limit:30})}catch(e){onl.lig=[];onl.err=e.message}if(ov.querySelector('#onl'))renderOnl()}
 async function loadFr(){const fr=save.friends||[];if(!fr.length){onl.fr=[];return renderOnl()}
   try{const t=await fbAuth();const r=await jf(FSB+':batchGet',{method:'POST',headers:{Authorization:'Bearer '+t,'content-type':'application/json'},body:JSON.stringify({documents:fr.map(u=>`projects/${FB.p}/databases/(default)/documents/players/${u}`)})});
-    onl.fr=r.filter(x=>x.found).map(x=>({...td(x.found),uid:x.found.name.split('/').pop()}))}catch(e){onl.fr=[]}if(ov.querySelector('#onl'))renderOnl()}
+    const fr2=r.filter(x=>x.found).map(x=>({...td(x.found),uid:x.found.name.split('/').pop()}));await frStatus();onl.fr=fr2.sort((a,b)=>frOn(b.uid)-frOn(a.uid))}catch(e){onl.fr=[]}if(ov.querySelector('#onl'))renderOnl()}
 function onlineRunEnd(won){if(!save.onl||onl.st!=='ok'||!myUid())return;const sc=score(),wk=weekKey();
   if(!save.wk||save.wk.k!==wk)save.wk={k:wk,s:0};
   if(sc>save.wk.s){save.wk.s=sc;persist();fsSet('lig/'+wk+'/s/'+myUid(),{n:nm().slice(0,14),s:sc,c:save.sel,l:mode==='end'?0:lvl}).catch(()=>{})}
@@ -1423,13 +1442,15 @@ function renderOnl(){const e=$('onl');if(!e)return;const u=myUid(),T=onl.tab;let
   if(onl.st==='busy'||onl.st==='off'){e.innerHTML='<p class="note">Bağlanılıyor…</p>';return}
   if(onl.st==='err'){e.innerHTML=`<p class="note">Bağlanılamadı. İnternetini kontrol et.</p><button class="btn" data-a="onlRetry">Tekrar dene</button>`;return}
   h+=`<div class="ocode">Arkadaş kodun<b>${save.fb.code||'…'}</b><button class="btn" data-a="cpcode">Kopyala</button></div>`;
-  h+=`<div class="difs">${[['du','Düellolar'],['fr','Arkadaşlar'],['lig','Haftalık lig']].map(([k,l])=>`<button class="btn${T===k?' on':''}" style="color:${T===k?'#1a0f11':'#fff1e4'}" data-a="otab" data-v="${k}">${l}${k==='du'&&onl.inc.filter(d=>d.bs<0).length?' •':''}</button>`).join('')}</div>`;
+  h+=`<div class="difs">${[['oda','Oda'],['fr','Arkadaşlar'],['du','Düello'],['lig','Lig']].map(([k,l])=>`<button class="btn${T===k?' on':''}" style="color:${T===k?'#1a0f11':'#fff1e4'}" data-a="otab" data-v="${k}">${l}${k==='du'&&onl.inc.filter(d=>d.bs<0).length?' •':''}</button>`).join('')}</div>`;
+  if(T==='oda'){h+=roomCode?`<div class="card sel"><div class="ic">${IC.dunya}</div><div><b>Odadasın: ${roomCode}</b><span>${rPlayers().length} oyuncu</span></div><button class="btn go" style="font-size:16px;padding:8px 14px;animation:none" data-a="rback">Odaya dön</button></div>`:`<button class="btn go" data-a="rcreate">Özel oda kur</button><p class="note">ya da arkadaşının oda kodunu yaz</p><div class="frow"><input id="rc" maxlength="5" placeholder="ODA KODU" autocomplete="off" aria-label="Oda kodu" style="text-transform:uppercase"><button class="btn gold" data-a="rjoin">Katıl</button></div>`;
+    h+=`<p class="note" style="max-width:320px">Odada en fazla 4 kişi <b>aynı haritada, aynı anda</b> yarışır. Sohbet edin, herkes hazır olunca kurucu başlatır. İlk bitiren kazanır!</p>`}
   if(T==='du'){const op=onl.inc.filter(d=>d.bs<0),dn=[...onl.inc.filter(d=>d.bs>=0).map(d=>({...d,me:'b'})),...onl.out.map(d=>({...d,me:'a'}))].sort((a,b)=>b.t-a.t).slice(0,12);
     h+=`<div class="cards">${op.length?op.map(d=>`<div class="card done"><div class="ic">${IC.kupa}</div><div><b>${esc(d.an)} sana meydan okudu!</b><span>Bölüm ${d.lvl} · onun skoru ${d.as}</span></div><button class="btn go" style="font-size:16px;padding:8px 14px;animation:none" data-a="dplay" data-v="${d._id}">Oyna</button></div>`).join(''):'<p class="note">Bekleyen meydan okuma yok. Arkadaşlar sekmesinden birine meydan oku!</p>'}
     ${dn.length?'<h3>Son düellolar</h3>'+dn.map(d=>{const my=d.me==='a'?d.as:d.bs,th=d.me==='a'?d.bs:d.as,on=d.me==='a'?d.bn:d.an;const r=th<0?'Bekliyor':my>th?'Kazandın':my===th?'Berabere':'Kaybettin';return `<div class="card"><div class="ic" style="font:20px 'Lilita One',sans-serif;color:${r==='Kazandın'?'#ffc531':r==='Kaybettin'?'#ff4d5e':'#8fd3ff'}">${r==='Kazandın'?'★':r==='Kaybettin'?'✗':'…'}</div><div><b>${esc(on)} · ${r}</b><span>Bölüm ${d.lvl} · sen ${my}${th>=0?' – '+th:''}</span></div></div>`}).join(''):''}</div>`}
   if(T==='fr'){h+=`<div class="frow"><input id="fc" maxlength="9" placeholder="OTTI-XXXX" autocomplete="off" aria-label="Arkadaş kodu"><button class="btn gold" data-a="addfr">Ekle</button></div>`;
     if(onl.fr===null){h+='<p class="note">Yükleniyor…</p>';loadFr()}
-    else h+=`<div class="cards">${onl.fr.length?onl.fr.map(f=>`<div class="card"><canvas data-c="${(CHARS.find(c=>c.id===f.c)||CHARS[0]).id}" width="96" height="96"></canvas><div><b>${esc(f.name||'Oyuncu')}</b><span>Bölüm ${f.lvl||1} · rekor ${f.best||0} · ${f.tr||0} kupa</span></div><button class="btn gold" style="font-size:15px" data-a="chal" data-v="${f.uid}">Meydan oku</button></div>`).join(''):'<p class="note">Henüz arkadaşın yok. Kodunu arkadaşına gönder, onunkini buraya yaz.</p>'}</div>`}
+    else h+=`<div class="cards">${onl.fr.length?onl.fr.map(f=>`<div class="card"><canvas data-c="${(CHARS.find(c=>c.id===f.c)||CHARS[0]).id}" width="96" height="96"></canvas><div><b>${esc(f.name||'Oyuncu')}</b><span>${frOn(f.uid)?'<b style="color:#43e07a">● çevrimiçi'+(frSt[f.uid].r?' · odada':'')+'</b> · ':''}Bölüm ${f.lvl||1} · ${f.tr||0} kupa</span></div><div class="fb">${frOn(f.uid)?`<button class="btn go" style="font-size:14px;padding:6px 10px;animation:none" data-a="${roomCode?'rinv':'rinvnew'}" data-v="${f.uid}">${roomCode?'Odaya davet':'Oda kur, çağır'}</button>`:''}<button class="btn gold" style="font-size:14px;padding:6px 10px" data-a="chal" data-v="${f.uid}">Düello</button></div></div>`).join(''):'<p class="note">Henüz arkadaşın yok. Kodunu arkadaşına gönder, onunkini buraya yaz.</p>'}</div>`}
   if(T==='lig'){if(onl.lig===null){h+='<p class="note">Yükleniyor…</p>';loadLig()}
     else{const me=onl.lig.findIndex(x=>x._id===u);h+=`<p class="note">Bu haftanın en iyi tek oyun skorları · Pazartesi sıfırlanır${me<0?` · senin en iyin: ${save.wk&&save.wk.k===weekKey()?save.wk.s:0}`:''}</p><div class="cards">${onl.lig.length?onl.lig.map((x,i)=>`<div class="card${x._id===u?' sel':''}"><div class="ic" style="font:20px 'Lilita One',sans-serif;color:${i<3?['#ffc531','#d8e0e8','#e0955a'][i]:'#fff1e4'}">${i+1}</div><div><b>${esc(x.n)}${x._id===u?' (sen)':''}</b><span>${x.l?'Bölüm '+x.l:'Sonsuz mod'}</span></div><span class="tag">${x.s}</span></div>`).join(''):'<p class="note">Bu hafta henüz kimse oynamadı. İlk sen ol!</p>'}</div>`}}
   h+=`<button class="btn" style="font-size:14px;opacity:.75" data-a="onlDel">${onl.delArm?'Emin misin? Tekrar bas':'Online verilerimi sil'}</button>`;
@@ -1440,7 +1461,7 @@ async function onlAct(a,v){
   if(a==='onlDel'){if(!onl.delArm){onl.delArm=1;renderOnl();setTimeout(()=>{onl.delArm=0},5000);return true}onl.delArm=0;
     try{const u=myUid(),wk=weekKey(),c=save.fb.code;await Promise.allSettled([fs('players/'+u,'DELETE'),c?fs('codes/'+c,'DELETE'):0,fs('lig/'+wk+'/s/'+u,'DELETE')]);
       const t=await fbAuth();await jf('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+FB.k,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({idToken:t})});
-      save.onl=0;save.fb=null;save.friends=[];save.wk=null;persist();fbTok=null;onl={st:'off',tab:'du',lig:null,fr:null,inc:[],out:[],err:''};toast('Online verilerin silindi');show('online')}
+      save.onl=0;save.fb=null;save.friends=[];save.wk=null;persist();fbTok=null;onl={st:'off',tab:'oda',lig:null,fr:null,inc:[],out:[],err:''};toast('Online verilerin silindi');show('online')}
     catch(e){toast('Silinemedi, internetini kontrol et')}return true}
   if(a==='onlRetry'){onl.st='off';renderOnl();await onlineInit();return true}
   if(a==='otab'){onl.tab=v;if(v==='lig')onl.lig=null;if(v==='fr')onl.fr=null;if(v==='du')refreshDuels(true);renderOnl();return true}
@@ -1453,6 +1474,93 @@ async function onlAct(a,v){
     startDuel({role:'a',seed:Math.floor(Math.random()*2e9),lvl:l,opp:{uid:f.uid,name:f.name||'Oyuncu',c:f.c||'er'}});return true}
   if(a==='dplay'){const d=onl.inc.find(x=>x._id===v);if(!d)return true;startDuel({role:'b',id:d._id,seed:d.seed,lvl:d.lvl,opp:{uid:d.a,name:d.an||'Rakip',c:d.ac||'er'},ghost:d.ap||[],oppS:d.as});return true}
   return false}
+
+/* ===== Canlı online: çevrimiçi arkadaşlar, özel oda (lobi), sohbet, canlı yarış (Firebase Realtime Database) ===== */
+const RTDB='https://otti-a868a-default-rtdb.europe-west1.firebasedatabase.app';
+let srvOff=0,room=null,roomCode='',roomES=null,race=null,raceTx=0,raceBusy=false,netT=null,invSeen={},muted={},frSt={},roomRT=0,others={};
+const srvNow=()=>Date.now()+srvOff;
+const BAD=['amk','aq','oç','oc ','piç','pic ','siktir','sik','orospu','yarrak','göt','got ','ibne','pezevenk','ananı','anani','fuck','shit'];
+const clean=m=>{let s=String(m).slice(0,80);for(const b of BAD){const re=new RegExp(b.trim().replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');s=s.replace(re,'***')}return s};
+async function rt(path,method,body){const t=await fbAuth();return jf(`${RTDB}/${path}.json?auth=${t}`,{method:method||'GET',headers:{'content-type':'application/json'},body:body!==undefined?JSON.stringify(body):undefined})}
+const SV={'.sv':'timestamp'};
+async function presence(){if(!save.onl||onl.st!=='ok'||document.hidden)return;try{const r=await rt('status/'+myUid(),'PUT',{n:nm().slice(0,14),c:save.sel,t:SV,r:roomCode||''});if(r&&r.t)srvOff=r.t-Date.now();if(roomCode)rt(`rooms/${roomCode}/p/${myUid()}`,'PATCH',{t:SV}).catch(()=>{});
+  const inv=await rt('inv/'+myUid());if(inv)for(const c in inv){const v=inv[c];if(!v||invSeen[c+v.t])continue;invSeen[c+v.t]=1;if(srvNow()-v.t<180000&&c!==roomCode)showInvite(c,v.n);else rt('inv/'+myUid()+'/'+c,'DELETE').catch(()=>{})}}catch(e){}}
+function netStart(){if(netT)return;presence();netT=setInterval(presence,30000)}
+function showInvite(code,from){let b=$('invb');if(!b){b=document.createElement('div');b.id='invb';box.appendChild(b)}
+  b.innerHTML=`<span><b>${esc(from||'Bir arkadaşın')}</b> seni odasına çağırıyor!</span><button class="btn go" data-i="1">Katıl</button><button class="btn" data-i="0">Hayır</button>`;b.className='on';vib([30,40,30]);chime();
+  b.onclick=e=>{const k=e.target.closest('button');if(!k)return;b.className='';rt('inv/'+myUid()+'/'+code,'DELETE').catch(()=>{});if(k.dataset.i==='1'){if(st==='play'){st='pause';music(false)}joinRoom(code)}};
+  setTimeout(()=>{if(b.className==='on')b.className=''},20000)}
+async function frStatus(){const fr=save.friends||[];await Promise.all(fr.map(async u=>{try{frSt[u]=await rt('status/'+u)}catch(e){}}))}
+function frOn(u){const s=frSt[u];return s&&s.t&&srvNow()-s.t<95000}
+/* --- oda akışı (Server-Sent Events) --- */
+function setAt(obj,path,val){const k=path.split('/').filter(Boolean);if(!k.length)return val;let o=obj||{};const root=o;for(let i=0;i<k.length-1;i++){if(typeof o[k[i]]!=='object'||o[k[i]]===null)o[k[i]]={};o=o[k[i]]}if(val===null)delete o[k[k.length-1]];else o[k[k.length-1]]=val;return root}
+async function roomStream(){if(roomES){roomES.close();roomES=null}if(!roomCode)return;const t=await fbAuth();const es=new EventSource(`${RTDB}/rooms/${roomCode}.json?auth=${t}`);roomES=es;
+  es.addEventListener('put',e=>{const d=JSON.parse(e.data);room=setAt(d.path==='/'?null:room,d.path,d.data);onRoom()});
+  es.addEventListener('patch',e=>{const d=JSON.parse(e.data);for(const k in d.data)room=setAt(room,(d.path==='/'?'':d.path)+'/'+k,d.data[k]);onRoom()});
+  es.addEventListener('auth_revoked',()=>{fbTok=null;roomStream()});es.addEventListener('cancel',()=>{fbTok=null;setTimeout(roomStream,1000)})}
+function rPlayers(){const p=(room&&room.p)||{};return Object.entries(p).filter(([u,v])=>v&&v.n).map(([u,v])=>({u,...v}))}
+const isHost=()=>room&&room.h===myUid();
+function onRoom(){if(!roomCode)return;
+  if(!room||!room.h){const was=roomCode;leaveLocal();if(st!=='play'){toast('Oda kapandı');if(ov.querySelector('#rroom,#rend'))show('online')}else toast('Oda kapandı ('+was+')');return}
+  const now=performance.now();for(const p of rPlayers())if(p.u!==myUid()){const o=others[p.u]||(others[p.u]={x:p.x,y:p.y,px:p.x,py:p.y,t:now});if(o.x!==p.x||o.y!==p.y){o.px=o.cx??o.x;o.py=o.cy??o.y;o.x=p.x;o.y=p.y;o.t=now}}
+  const S=room.st||{};
+  if(S.s==='go'&&S.at&&S.at>srvNow()-1500&&(!race||race.at!==S.at)&&(st==='menu'||st==='dead'||st==='win')&&ov.querySelector('#rroom,#rend')){const c=room.cfg||{};race={code:roomCode,seed:c.seed,lvl:c.lvl||1,at:S.at,done:false};rt(`rooms/${roomCode}/p/${myUid()}`,'PATCH',{r:0,d:0,f:0,sc:0,m:0,x:W/2,y:0}).catch(()=>{});countdown()}
+  if(S.s==='lobby'&&race&&race.done&&ov.querySelector('#rend')&&!race.toLobby){race.toLobby=1}
+  if(ov.querySelector('#rroom'))renderRoom();if(ov.querySelector('#rend'))renderRaceEnd()}
+function countdown(){const tick=()=>{if(!race||!roomCode)return;const left=race.at-srvNow();const e=$('rcd');if(left<=0){duel=null;xpGain=0;winX2=false;startLevel(race.lvl);banner=2;bannerT='BAŞLA!';bannerS='Aynı harita · '+rPlayers().length+' oyuncu';flash=.4;flashC='#fff';beep(880,.25,'square',.06);vib(60);return}
+  if(e){e.textContent=Math.ceil(left/1000);e.style.display=''}beep(440,.1,'square',.04);setTimeout(tick,Math.min(1000,left%1000||1000))};tick()}
+async function createRoom(){if(onl.st!=='ok'){toast('Önce online bağlan');return}const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
+  for(let i=0;i<6;i++){let c='';for(let j=0;j<5;j++)c+=A[Math.floor(Math.random()*A.length)];
+    try{await rt(`rooms/${c}/h`,'PUT',myUid());await rt(`rooms/${c}/cfg`,'PUT',{lvl:Math.max(1,Math.min(save.lvl,20)),seed:Math.floor(Math.random()*2e9),max:4,t:SV});await rt(`rooms/${c}/st`,'PUT',{s:'lobby',at:0});
+      await rt(`rooms/${c}/p/${myUid()}`,'PUT',{n:nm().slice(0,14),c:save.sel,r:0,t:SV});roomCode=c;room=null;await roomStream();presence();show('room');return c}catch(e){if(!/denied/i.test(e.message)){toast('Oda kurulamadı');return}}}
+  toast('Oda kurulamadı, tekrar dene')}
+async function joinRoom(code){code=String(code||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);if(code.length!==5){toast('Oda kodu 5 harf olmalı');return}
+  if(!save.onl){toast('Önce Online bölümünden bağlan');return}if(onl.st!=='ok')await onlineInit();
+  try{const r=await rt('rooms/'+code);if(!r||!r.h){toast('Oda bulunamadı');return}const n=Object.keys(r.p||{}).length;if(n>=((r.cfg&&r.cfg.max)||4)&&!(r.p||{})[myUid()]){toast('Oda dolu');return}
+    if(roomCode&&roomCode!==code)await leaveRoom(true);await rt(`rooms/${code}/p/${myUid()}`,'PUT',{n:nm().slice(0,14),c:save.sel,r:0,t:SV});roomCode=code;room=r;race=null;
+    if(st==='play'||st==='pause'){bank();music(false);reset(Math.min(save.lvl,MAXL));st='menu'}await roomStream();presence();show('room')}catch(e){toast('Odaya girilemedi')}}
+function leaveLocal(){if(roomES){roomES.close();roomES=null}room=null;roomCode='';race=null;others={}}
+async function leaveRoom(silent){const c=roomCode,host=isHost();leaveLocal();try{if(host)await rt('rooms/'+c,'DELETE');else await rt(`rooms/${c}/p/${myUid()}`,'DELETE')}catch(e){}presence();if(!silent)show('online')}
+async function chatSend(m){m=clean(String(m||'').trim());if(!m||!roomCode)return;try{await rt(`rooms/${roomCode}/chat`,'POST',{u:myUid(),n:nm().slice(0,14),m,t:SV})}catch(e){toast('Mesaj gönderilemedi')}}
+function renderRoom(){const P=rPlayers(),me=myUid(),c=(room&&room.cfg)||{},S=(room&&room.st)||{},host=isHost();
+  const pl=$('rpl');if(pl){pl.innerHTML=P.map(p=>`<div class="rp${p.r?' ok':''}"><canvas data-c="${(CHARS.find(x=>x.id===p.c)||CHARS[0]).id}" width="80" height="80"></canvas><b>${esc(p.n)}${p.u===room.h?' 👑':''}</b><span>${p.u===me?'sen':p.r?'Hazır':'Bekliyor'}</span>${host&&p.u!==me?`<button class="btn" data-a="rkick" data-v="${p.u}">At</button>`:p.u!==me?`<button class="btn" data-a="rmute" data-v="${p.u}">${muted[p.u]?'Sesi aç':'Sustur'}</button>`:''}</div>`).join('')+(P.length<(c.max||4)?'<div class="rp empty"><b>Boş yer</b><span>Davet et</span></div>':'');
+    for(const cv2 of pl.querySelectorAll('canvas[data-c]')){const g=cv2.getContext('2d'),C=CHARS.find(x=>x.id===cv2.dataset.c);g.clearRect(0,0,80,80);drawSoldier(g,40,46,24,C,1,.5,0,false,'happy')}}
+  const cf=$('rcfg');if(cf)cf.innerHTML=host?`<button class="btn" data-a="rlvl" data-v="-1">‹</button><span>Harita: <b>Bölüm ${c.lvl||1}</b></span><button class="btn" data-a="rlvl" data-v="1">›</button>`:`<span>Harita: <b>Bölüm ${c.lvl||1}</b> · kurucu seçer</span>`;
+  const cl=$('chl');if(cl){const ms=Object.values((room&&room.chat)||{}).filter(m=>m&&!muted[m.u]).sort((a,b)=>a.t-b.t).slice(-40);const atB=cl.scrollTop+cl.clientHeight>=cl.scrollHeight-20;
+    cl.innerHTML=ms.length?ms.map(m=>`<p><b style="color:${m.u===me?'#ffc531':'#8fd3ff'}">${esc(m.n)}:</b> ${esc(m.m)}</p>`).join(''):'<p class="note">Sohbet burada. Selam ver!</p>';if(atB)cl.scrollTop=cl.scrollHeight}
+  const meP=P.find(p=>p.u===me),rb=$('rready');if(rb){rb.textContent=meP&&meP.r?'Hazır ✓':'Hazırım';rb.className='btn '+(meP&&meP.r?'gold':'')}
+  const sb=$('rstart');if(sb){const ok=P.length>=2&&P.every(p=>p.r||p.u===room.h);sb.style.display=host?'':'none';sb.disabled=!ok||S.s==='go';sb.textContent=P.length<2?'En az 2 kişi':ok?'Başlat!':'Herkes hazır olsun'}
+  if(S.s==='go'&&race&&srvNow()<race.at){const e=$('rcd');if(e)e.style.display=''}}
+async function roomAct(a,v){const me=myUid();
+  if(a==='rcreate'){await createRoom();return}
+  if(a==='rjoin'){await joinRoom($('rc')?.value);return}
+  if(a==='rleave'){await leaveRoom();return}
+  if(a==='rready'){const p=(room&&room.p&&room.p[me])||{};rt(`rooms/${roomCode}/p/${me}`,'PATCH',{r:p.r?0:1,t:SV}).catch(()=>{});return}
+  if(a==='rlvl'){if(!isHost())return;const c=room.cfg||{},n=Math.max(1,Math.min(save.lvl,MAXL,(c.lvl||1)+(+v)));rt(`rooms/${roomCode}/cfg`,'PATCH',{lvl:n}).catch(()=>{});return}
+  if(a==='rstart'){if(!isHost())return;await rt(`rooms/${roomCode}/cfg`,'PATCH',{seed:Math.floor(Math.random()*2e9)});await rt(`rooms/${roomCode}/st`,'PUT',{s:'go',at:srvNow()+4500});return}
+  if(a==='rkick'){if(isHost())rt(`rooms/${roomCode}/p/${v}`,'DELETE').catch(()=>{});return}
+  if(a==='rmute'){muted[v]=!muted[v];renderRoom();return}
+  if(a==='chsend'){const i=$('chi');if(i){chatSend(i.value);i.value='';i.focus()}return}
+  if(a==='chq'){chatSend(v);return}
+  if(a==='rcopy'){const tx=`Otti'de odama gel! Oda kodu: ${roomCode}`;try{if(navigator.share){await navigator.share({text:tx});return}await navigator.clipboard.writeText(roomCode);toast('Oda kodu kopyalandı')}catch(e){toast('Oda kodu: '+roomCode)}return}
+  if(a==='rinv'){if(!roomCode)return;const f=(onl.fr||[]).find(x=>x.uid===v);rt(`inv/${v}/${roomCode}`,'PUT',{n:nm().slice(0,14),t:SV}).then(()=>toast((f?f.name:'Arkadaşın')+' davet edildi')).catch(()=>toast('Davet gönderilemedi'));return}
+  if(a==='rinvnew'){const c=await createRoom();if(c)rt(`inv/${v}/${c}`,'PUT',{n:nm().slice(0,14),t:SV}).then(()=>toast('Davet gönderildi')).catch(()=>{});return}
+  if(a==='rlobby'){if(isHost()){await rt(`rooms/${roomCode}/st`,'PUT',{s:'lobby',at:0}).catch(()=>{})}race=null;show('room');return}}
+/* --- yarış sırasında --- */
+function raceSend(dt){if(!race||!roomCode||st!=='play'||race.done)return;raceTx+=dt;if(raceTx<.12||raceBusy)return;raceTx=0;raceBusy=true;
+  rt(`rooms/${roomCode}/p/${myUid()}`,'PATCH',{x:Math.round(P.x),y:Math.round(P.y),m:Math.floor(maxH),sc:score(),c:save.sel}).catch(()=>{}).finally(()=>{raceBusy=false})}
+function drawRace(now){if(!race||!room||st!=='play')return;const me=myUid(),T=performance.now();
+  for(const p of rPlayers()){if(p.u===me||p.d||p.f)continue;const o=others[p.u];if(!o)continue;const k=Math.min(1,(T-o.t)/130);o.cx=o.px+(o.x-o.px)*k;o.cy=o.py+(o.y-o.py)*k;
+    if(o.cy<camY-40||o.cy>camY+VH+40){ctx.fillStyle='#8fd3ff';ctx.font='12px Rubik,sans-serif';ctx.textAlign='center';const yy=o.cy<camY?camY+130:camY+VH-90;ctx.fillText((o.cy<camY?'▲ ':'▼ ')+p.n,cl(o.cx,30,W-30),yy);continue}
+    ctx.globalAlpha=.55;drawSoldier(ctx,o.cx,o.cy,15,CHARS.find(x=>x.id===p.c)||CHARS[0],0,0,0,false,'happy',{air:1,vy:0});ctx.globalAlpha=1;ctx.font='12px Rubik,sans-serif';ctx.textAlign='center';ctx.fillStyle='#000a';ctx.fillText(p.n,o.cx+1,o.cy-25);ctx.fillStyle='#8fd3ff';ctx.fillText(p.n,o.cx,o.cy-26)}
+  const L2=rPlayers().map(p=>({n:p.n,m:p.u===me?Math.floor(maxH):(p.m||0),me:p.u===me,f:p.f,d:p.d})).sort((a,b)=>(b.f?1e6-b.f:b.m)-(a.f?1e6-a.f:a.m));
+  ctx.font='12px Rubik,sans-serif';ctx.textAlign='left';L2.slice(0,4).forEach((p,i)=>{const y=camY+128+i*16;ctx.fillStyle='#000a';ctx.fillRect(4,y-11,112,15);ctx.fillStyle=p.me?'#ffc531':p.d?'#ff8a8a':'#fff1e4';ctx.fillText(`${i+1}. ${p.n.slice(0,9)} ${p.f?'✓':p.m+'m'}`,8,y)})}
+function raceEnd(won){if(!race||race.done)return;race.done=true;race.won=won;rt(`rooms/${roomCode}/p/${myUid()}`,'PATCH',{d:won?0:1,f:won?Math.max(1,srvNow()-race.at):0,sc:score(),m:Math.floor(maxH)}).catch(()=>{})}
+function raceRank(){return rPlayers().slice().sort((a,b)=>{if(a.f&&b.f)return a.f-b.f;if(a.f)return -1;if(b.f)return 1;return (b.sc||0)-(a.sc||0)})}
+function renderRaceEnd(){const e=$('rend');if(!e||!race)return;const R=raceRank(),me=myUid(),all=R.every(p=>p.f||p.d);
+  e.innerHTML=`<div class="cards">${R.map((p,i)=>`<div class="card${p.u===me?' sel':''}"><div class="ic" style="font:20px 'Lilita One',sans-serif;color:${i<3?['#ffc531','#d8e0e8','#e0955a'][i]:'#fff1e4'}">${i+1}</div><div><b>${esc(p.n)}${p.u===me?' (sen)':''}</b><span>${p.f?'Bitirdi · '+(p.f/1000).toFixed(1)+' sn':p.d?'Elendi · '+(p.m||0)+' m':'Oynuyor… '+(p.m||0)+' m'}</span></div><span class="tag">${p.sc||0}</span></div>`).join('')}</div>
+  <p class="note">${all?'Maç bitti!':'Diğerleri hâlâ oynuyor…'}</p>`;
+  if(all&&R.length>=2&&!(save.rr||{})[race.at]){save.rr=save.rr||{};const keys=Object.keys(save.rr);if(keys.length>30)delete save.rr[keys[0]];save.rr[race.at]=1;const i=R.findIndex(p=>p.u===me),rw=i===0?80:i===1?30:10;save.coins+=rw;if(i===0){save.tr=(save.tr||0)+1;celebrate()}persist();toast(i===0?`1. oldun! +${rw} altın, +1 kupa`:`${i+1}. oldun. +${rw} altın`)}}
 
 function boot(d){if(d&&d.save)save=merge(d.save);if(!save.scv){save.best=Math.floor(save.best/10);save.tops.forEach(t=>t.s=Math.floor(t.s/10));save.scv=1;persist()}ensureMis();reset(Math.min(save.lvl,MAXL));st='menu';show('main');requestAnimationFrame(frame);if(save.onl)setTimeout(onlineInit,1500)}
 window.claude?.hot?.snapshot?.(()=>({save}));
